@@ -543,8 +543,8 @@
     "quickRepliesLabel": "Quick reply options",
     "restoringConversation": "Restoring conversation…",
     "proposal": {
-      "title": "Confirm requirement update",
-      "description": "Review these updates before gearPC AI applies them to your build.",
+      "title": "Confirm requirements",
+      "description": "Take a quick look before I apply these to your build.",
       "clearBadge": "Remove",
       "preferenceBadge": "Preference",
       "resourceLabel": "Owned component",

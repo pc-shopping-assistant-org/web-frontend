@@ -543,8 +543,8 @@
     "quickRepliesLabel": "Chọn nhanh để tiếp tục",
     "restoringConversation": "Đang tải lại cuộc trò chuyện…",
     "proposal": {
-      "title": "Xác nhận cập nhật yêu cầu",
-      "description": "Kiểm tra lại các thông số trước khi gearPC AI áp dụng cho cấu hình của bạn.",
+      "title": "Xác nhận yêu cầu",
+      "description": "Xem nhanh lại các yêu cầu trước khi mình áp dụng nhé.",
       "clearBadge": "Bỏ yêu cầu",
       "preferenceBadge": "Ưu tiên",
       "resourceLabel": "Linh kiện đã có sẵn",
