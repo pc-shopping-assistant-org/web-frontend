@@ -63,4 +63,16 @@ it("pre-fills the /build-pc link with variant IDs and maps STORAGE to SSD", () =
   expect(href.startsWith("/build-pc?build=")).toBe(true);
   const parsed = JSON.parse(decodeURIComponent(href.slice("/build-pc?build=".length)));
   expect(parsed).toEqual({CPU: cpuVariantId, SSD: ssdVariantId});
+
+  // Scrollable region + non-wrapping product names + sticky right-pinned price column
+  const scrollRegion = screen.getByRole("region", {name: "Cấu hình PC tối ưu"});
+  expect(scrollRegion).toHaveAttribute("tabindex", "0");
+  expect(scrollRegion.className).toContain("overflow-x-auto");
+
+  const priceHeader = screen.getByRole("columnheader", {name: "Đơn giá"});
+  expect(priceHeader.className).toContain("sticky");
+  expect(priceHeader.className).toContain("right-0");
+
+  const cpuCell = screen.getByRole("button", {name: "Intel Core i5-14600K"}).closest("td");
+  expect(cpuCell?.className).toContain("whitespace-nowrap");
 });

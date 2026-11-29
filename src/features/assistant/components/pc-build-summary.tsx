@@ -14,7 +14,7 @@ import {useState} from "react";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
+import {TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {Link} from "@/i18n/navigation";
 import {useAddToCart} from "@/features/cart/queries";
 import {Slot, slots as builderSlots, type Selection} from "@/features/pc-builder/contracts";
@@ -114,13 +114,25 @@ export function PcBuildSummary({
 
       <CardContent className="space-y-4 pt-4">
         {/* Parts Table */}
-        <div className="overflow-x-auto rounded-xl border bg-background">
-          <Table>
-            <TableHeader className="bg-muted/40 text-xs font-semibold text-muted-foreground">
-              <TableRow>
-                <TableHead className={compact ? "h-8 px-2.5 py-2" : "h-9 px-4 py-2.5"}>{t("colSlot")}</TableHead>
-                <TableHead className={compact ? "h-8 px-2.5 py-2" : "h-9 px-4 py-2.5"}>{t("colProduct")}</TableHead>
-                <TableHead className={compact ? "h-8 px-2.5 py-2 text-right" : "h-9 px-4 py-2.5 text-right"}>{t("colPrice")}</TableHead>
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label={t("title")}
+          className="w-full overflow-x-auto rounded-xl border bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <table className="w-full border-separate border-spacing-0 caption-bottom text-sm [&_tbody_tr:last-child_td]:border-b-0 [&_td]:border-b [&_th]:border-b">
+            <TableHeader className="bg-muted text-xs font-semibold text-muted-foreground">
+              <TableRow className="border-0 hover:bg-transparent">
+                <TableHead scope="col" className={compact ? "h-8 bg-muted px-2.5 py-2" : "h-9 bg-muted px-4 py-2.5"}>{t("colSlot")}</TableHead>
+                <TableHead scope="col" className={compact ? "h-8 bg-muted px-2.5 py-2" : "h-9 bg-muted px-4 py-2.5"}>{t("colProduct")}</TableHead>
+                <TableHead
+                  scope="col"
+                  className={`sticky right-0 z-10 border-l border-border/70 bg-muted text-right shadow-[-8px_0_12px_-10px_rgba(0,0,0,0.18)] ${
+                    compact ? "h-8 px-2.5 py-2" : "h-9 px-4 py-2.5"
+                  }`}
+                >
+                  {t("colPrice")}
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -129,12 +141,12 @@ export function PcBuildSummary({
                 const matchedProduct = products.find((p) => p.name.toLowerCase() === part.name.toLowerCase());
                 const canQuickView = Boolean(part.variantId || matchedProduct?.id || matchedProduct?.product_id || matchedProduct?.seo_name);
                 return (
-                  <TableRow key={`${part.slot}-${index}`}>
-                    <TableCell className="whitespace-nowrap px-4 py-3 font-semibold text-xs text-muted-foreground">
+                  <TableRow key={`${part.slot}-${index}`} className="group border-0 hover:bg-muted/50">
+                    <TableCell className={`whitespace-nowrap font-semibold text-xs text-muted-foreground ${compact ? "px-2.5 py-2.5" : "px-4 py-3"}`}>
                       {slotLabel}
                     </TableCell>
-                    <TableCell className="px-4 py-3">
-                      <div className="flex flex-wrap items-center gap-2">
+                    <TableCell className={`whitespace-nowrap ${compact ? "px-2.5 py-2.5" : "px-4 py-3"}`}>
+                      <div className="flex flex-nowrap items-center gap-2">
                         {canQuickView ? (
                           <button
                             type="button"
@@ -145,18 +157,18 @@ export function PcBuildSummary({
                                 variantId: part.variantId ?? undefined,
                               })
                             }
-                            className="group inline-flex items-center gap-1 text-left font-medium text-foreground leading-snug transition hover:text-primary hover:underline"
+                            className="group/link inline-flex items-center gap-1 whitespace-nowrap text-left font-medium text-foreground leading-snug transition hover:text-primary hover:underline"
                           >
                             <span>{part.name}</span>
-                            <IconArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition group-hover:text-primary" />
+                            <IconArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition group-hover/link:text-primary" aria-hidden="true" />
                           </button>
                         ) : (
                           <Link
                             href={`/products?keyword=${encodeURIComponent(part.name)}`}
-                            className="group inline-flex items-center gap-1 font-medium text-foreground leading-snug transition hover:text-primary hover:underline"
+                            className="group/link inline-flex items-center gap-1 whitespace-nowrap font-medium text-foreground leading-snug transition hover:text-primary hover:underline"
                           >
                             <span>{part.name}</span>
-                            <IconArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition group-hover:text-primary" />
+                            <IconArrowUpRight className="size-3.5 shrink-0 text-muted-foreground transition group-hover/link:text-primary" aria-hidden="true" />
                           </Link>
                         )}
                         {part.owned && (
@@ -171,14 +183,18 @@ export function PcBuildSummary({
                         )}
                       </div>
                     </TableCell>
-                    <TableCell className="whitespace-nowrap px-4 py-3 text-right font-semibold text-primary">
+                    <TableCell
+                      className={`sticky right-0 z-10 whitespace-nowrap border-l border-border/70 bg-background text-right font-semibold tabular-nums text-primary shadow-[-8px_0_12px_-10px_rgba(0,0,0,0.18)] transition-colors group-hover:bg-muted ${
+                        compact ? "px-2.5 py-2.5" : "px-4 py-3"
+                      }`}
+                    >
                       {formatMoney(part.owned ? 0 : part.spending, locale)}
                     </TableCell>
                   </TableRow>
                 );
               })}
             </TableBody>
-          </Table>
+          </table>
         </div>
 
         {/* Footer Summary & Add All CTA */}
