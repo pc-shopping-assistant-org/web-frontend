@@ -14,7 +14,7 @@ import {useState} from "react";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card";
-import {TableBody, TableCell, TableHead, TableHeader, TableRow} from "@/components/ui/table";
+import {TableBody, TableCell, TableFooter, TableHead, TableHeader, TableRow} from "@/components/ui/table";
 import {Link} from "@/i18n/navigation";
 import {useAddToCart} from "@/features/cart/queries";
 import {Slot, slots as builderSlots, type Selection} from "@/features/pc-builder/contracts";
@@ -120,7 +120,7 @@ export function PcBuildSummary({
           aria-label={t("title")}
           className="w-full overflow-x-auto rounded-xl border bg-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <table className="w-full border-separate border-spacing-0 caption-bottom text-sm [&_tbody_tr:last-child_td]:border-b-0 [&_td]:border-b [&_th]:border-b">
+          <table className="w-full border-separate border-spacing-0 caption-bottom text-sm [&_tbody_tr:last-child_td]:border-b-0 [&_td]:border-b [&_tfoot_td]:border-b-0 [&_tfoot_th]:border-b-0 [&_th]:border-b">
             <TableHeader className="bg-muted text-xs font-semibold text-muted-foreground">
               <TableRow className="border-0 hover:bg-transparent">
                 <TableHead scope="col" className={compact ? "h-8 bg-muted px-2.5 py-2" : "h-9 bg-muted px-4 py-2.5"}>{t("colSlot")}</TableHead>
@@ -194,6 +194,35 @@ export function PcBuildSummary({
                 );
               })}
             </TableBody>
+            <TableFooter className="border-0 bg-transparent font-semibold">
+              <TableRow className="border-0 hover:bg-transparent">
+                <th
+                  scope="row"
+                  colSpan={2}
+                  className={`border-t-2 border-t-primary/25 bg-background bg-gradient-to-r from-primary/8 to-primary/5 text-left align-middle ${
+                    compact ? "px-2.5 py-2.5" : "px-4 py-3"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                    <span className="text-xs font-bold uppercase tracking-wider text-foreground">
+                      {t("total")}
+                    </span>
+                    {purchaseableParts.length < build.parts.length ? (
+                      <span className="text-[11px] font-normal text-muted-foreground">
+                        {t("ownedExcluded", {count: build.parts.length - purchaseableParts.length})}
+                      </span>
+                    ) : null}
+                  </div>
+                </th>
+                <TableCell
+                  className={`sticky right-0 z-10 whitespace-nowrap border-t-2 border-t-primary/25 border-l border-l-primary/20 bg-background bg-gradient-to-l from-primary/12 to-primary/8 text-right text-base font-extrabold tabular-nums text-primary shadow-[-8px_0_12px_-10px_rgba(0,0,0,0.18)] ${
+                    compact ? "px-2.5 py-2.5" : "px-4 py-3"
+                  }`}
+                >
+                  {formatMoney(build.totalSpending, locale)}
+                </TableCell>
+              </TableRow>
+            </TableFooter>
           </table>
         </div>
 

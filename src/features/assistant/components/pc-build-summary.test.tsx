@@ -75,4 +75,11 @@ it("pre-fills the /build-pc link with variant IDs and maps STORAGE to SSD", () =
 
   const cpuCell = screen.getByRole("button", {name: "Intel Core i5-14600K"}).closest("td");
   expect(cpuCell?.className).toContain("whitespace-nowrap");
+
+  const totalRowHeader = screen.getByRole("rowheader", {name: "Tổng"});
+  const totalRow = totalRowHeader.closest("tr");
+  const totalPriceCell = totalRow?.querySelector("td");
+  expect(totalPriceCell?.className).toContain("sticky");
+  expect(totalPriceCell?.className).toContain("right-0");
+  expect(totalPriceCell?.textContent).toContain("10.000.000");
 });
