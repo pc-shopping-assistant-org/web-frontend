@@ -21,7 +21,7 @@ export type ProposalChange = {
   target: string;
   subject?: string | null;
   predicate?: string | null;
-  operator?: "EQ" | "GTE" | "LTE" | null;
+  operator?: "EQ" | "GTE" | "LTE" | "NEQ" | null;
   strength?: "HARD" | "SOFT" | null;
   variantId?: string | null;
   value?: ProposalChangeValue | null;

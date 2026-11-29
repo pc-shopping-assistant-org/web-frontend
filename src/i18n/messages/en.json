@@ -552,7 +552,8 @@
       "selectedComponent": "Selected component",
       "operators": {
         "LTE": "Up to {value}",
-        "GTE": "At least {value}"
+        "GTE": "At least {value}",
+        "NEQ": "Exclude {value}"
       },
       "subjects": {
         "SETUP": "Setup",

@@ -25,7 +25,7 @@ export const proposalSchema = confirmationSchema.omit({schema_version: true}).ex
           target: z.string(),
           subject: z.string().nullable().optional(),
           predicate: z.string().nullable().optional(),
-          operator: z.enum(["EQ", "GTE", "LTE"]).nullable().optional(),
+          operator: z.enum(["EQ", "GTE", "LTE", "NEQ"]).nullable().optional(),
           strength: z.enum(["HARD", "SOFT"]).nullable().optional(),
           variant_id: z.uuid().nullable().optional(),
           value: z

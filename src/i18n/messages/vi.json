@@ -552,7 +552,8 @@
       "selectedComponent": "Linh kiện đã chọn",
       "operators": {
         "LTE": "Tối đa {value}",
-        "GTE": "Tối thiểu {value}"
+        "GTE": "Tối thiểu {value}",
+        "NEQ": "Không dùng {value}"
       },
       "subjects": {
         "SETUP": "Cấu hình chung",
