@@ -543,8 +543,8 @@
     "quickRepliesLabel": "Chọn nhanh để tiếp tục",
     "restoringConversation": "Đang tải lại cuộc trò chuyện…",
     "proposal": {
-      "title": "Xác nhận cập nhật yêu cầu",
-      "description": "Kiểm tra lại các thông số trước khi gearPC AI áp dụng cho cấu hình của bạn.",
+      "title": "Xác nhận yêu cầu",
+      "description": "Xem nhanh lại các yêu cầu trước khi mình áp dụng nhé.",
       "clearBadge": "Bỏ yêu cầu",
       "preferenceBadge": "Ưu tiên",
       "resourceLabel": "Linh kiện đã có sẵn",
@@ -552,7 +552,8 @@
       "selectedComponent": "Linh kiện đã chọn",
       "operators": {
         "LTE": "Tối đa {value}",
-        "GTE": "Tối thiểu {value}"
+        "GTE": "Tối thiểu {value}",
+        "NEQ": "Không dùng {value}"
       },
       "subjects": {
         "SETUP": "Cấu hình chung",
@@ -576,6 +577,8 @@
         "use_case": "Nhu cầu sử dụng",
         "scope": "Phạm vi cấu hình",
         "capacity": "Dung lượng",
+        "media": "Loại ổ cứng",
+        "interface": "Chuẩn giao tiếp",
         "brand": "Thương hiệu",
         "model": "Mẫu sản phẩm",
         "identity": "Linh kiện cố định",
@@ -584,6 +587,16 @@
         "resolution": "Độ phân giải mục tiêu",
         "fps": "Mục tiêu FPS",
         "wattage": "Công suất",
+        "vram": "VRAM",
+        "vram_gb": "VRAM",
+        "socket": "Socket",
+        "ram_type": "Chuẩn RAM",
+        "cooler_type": "Loại tản nhiệt",
+        "efficiency_rating": "Chuẩn hiệu suất",
+        "chipset": "Chipset",
+        "wifi": "Wi-Fi",
+        "color": "Màu sắc",
+        "modular": "Chuẩn dây nguồn",
         "selection": "Lựa chọn",
         "objective": "Ưu tiên tối ưu"
       },

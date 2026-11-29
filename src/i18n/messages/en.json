@@ -543,8 +543,8 @@
     "quickRepliesLabel": "Quick reply options",
     "restoringConversation": "Restoring conversation…",
     "proposal": {
-      "title": "Confirm requirement update",
-      "description": "Review these updates before gearPC AI applies them to your build.",
+      "title": "Confirm requirements",
+      "description": "Take a quick look before I apply these to your build.",
       "clearBadge": "Remove",
       "preferenceBadge": "Preference",
       "resourceLabel": "Owned component",
@@ -552,7 +552,8 @@
       "selectedComponent": "Selected component",
       "operators": {
         "LTE": "Up to {value}",
-        "GTE": "At least {value}"
+        "GTE": "At least {value}",
+        "NEQ": "Exclude {value}"
       },
       "subjects": {
         "SETUP": "Setup",
@@ -576,6 +577,8 @@
         "use_case": "Use case",
         "scope": "Build scope",
         "capacity": "Capacity",
+        "media": "Storage type",
+        "interface": "Interface",
         "brand": "Brand",
         "model": "Model",
         "identity": "Pinned component",
@@ -584,6 +587,16 @@
         "resolution": "Target resolution",
         "fps": "Target FPS",
         "wattage": "Wattage",
+        "vram": "VRAM",
+        "vram_gb": "VRAM",
+        "socket": "Socket",
+        "ram_type": "RAM type",
+        "cooler_type": "Cooler type",
+        "efficiency_rating": "Efficiency rating",
+        "chipset": "Chipset",
+        "wifi": "Wi-Fi",
+        "color": "Color",
+        "modular": "Modular cables",
         "selection": "Selection",
         "objective": "Optimization goal"
       },

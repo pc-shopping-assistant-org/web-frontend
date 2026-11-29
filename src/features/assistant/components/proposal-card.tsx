@@ -32,6 +32,8 @@ const KNOWN_PREDICATES = new Set([
   "use_case",
   "scope",
   "capacity",
+  "media",
+  "interface",
   "brand",
   "model",
   "identity",
@@ -40,6 +42,16 @@ const KNOWN_PREDICATES = new Set([
   "resolution",
   "fps",
   "wattage",
+  "vram",
+  "vram_gb",
+  "socket",
+  "ram_type",
+  "cooler_type",
+  "efficiency_rating",
+  "chipset",
+  "wifi",
+  "color",
+  "modular",
   "selection",
   "objective",
 ]);
@@ -132,17 +144,27 @@ export function formatProposalChange(
       formattedValue = t("proposal.operators.LTE", {value: base});
     } else if (change.operator === "GTE") {
       formattedValue = t("proposal.operators.GTE", {value: base});
+    } else if (change.operator === "NEQ") {
+      formattedValue = t("proposal.operators.NEQ", {value: base});
     } else {
       formattedValue = base;
     }
   } else if (val?.kind === RequirementValueKind.Text) {
     const normalized = val.text.trim().toUpperCase();
-    formattedValue = KNOWN_TEXT_VALUES.has(normalized)
+    const textValue = KNOWN_TEXT_VALUES.has(normalized)
       ? t(`proposal.values.${normalized}`)
       : val.text;
+    formattedValue =
+      change.operator === "NEQ"
+        ? t("proposal.operators.NEQ", {value: textValue})
+        : textValue;
   } else if (val?.kind === RequirementValueKind.Reference || change.variantId) {
     const refId = val?.kind === RequirementValueKind.Reference ? val.variantId : (change.variantId ?? "");
-    formattedValue = partNamesByVariantId?.get(refId) ?? t("proposal.selectedComponent");
+    const refValue = partNamesByVariantId?.get(refId) ?? t("proposal.selectedComponent");
+    formattedValue =
+      change.operator === "NEQ"
+        ? t("proposal.operators.NEQ", {value: refValue})
+        : refValue;
   }
 
   return {label, value: formattedValue, isClear, isSoft};

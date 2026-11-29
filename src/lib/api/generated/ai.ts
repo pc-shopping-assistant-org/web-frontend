@@ -1286,7 +1286,7 @@ export type components = {
              */
             operation: "SET" | "CLEAR";
             /** Operator */
-            operator?: ("EQ" | "GTE" | "LTE") | null;
+            operator?: ("EQ" | "GTE" | "LTE" | "NEQ") | null;
             /** Predicate */
             predicate?: string | null;
             /** Strength */

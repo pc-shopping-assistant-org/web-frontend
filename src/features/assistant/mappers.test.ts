@@ -158,6 +158,8 @@ it("maps proposal changes into structured items and formats them for humans with
       "proposal.selectedComponent": "Linh kiện đã chọn",
       "proposal.operators.LTE": `Tối đa ${values?.value ?? ""}`,
       "proposal.operators.GTE": `Tối thiểu ${values?.value ?? ""}`,
+      "proposal.operators.NEQ": `Không dùng ${values?.value ?? ""}`,
+      "proposal.predicates.brand": "Thương hiệu",
     };
     return dict[key] ?? key;
   };
@@ -192,4 +194,45 @@ it("maps proposal changes into structured items and formats them for humans with
   const clearedFallback = formatProposalChange(changes[2], t, "vi");
   expect(clearedFallback.value).toBe("Linh kiện đã chọn");
   expect(clearedFallback.value).not.toContain(variantId);
+
+  const excludedBrand = formatProposalChange(
+    {
+      operation: RequirementOperation.Set,
+      target: "REQUIREMENT",
+      subject: "GPU",
+      predicate: "brand",
+      operator: "NEQ",
+      strength: "HARD",
+      value: {kind: RequirementValueKind.Text, text: "ASUS"},
+    },
+    t,
+    "vi",
+  );
+  expect(excludedBrand).toEqual({
+    label: "Card đồ họa (GPU) · Thương hiệu",
+    value: "Không dùng ASUS",
+    isClear: false,
+    isSoft: false,
+  });
+
+  const excludedIdentity = formatProposalChange(
+    {
+      operation: RequirementOperation.Set,
+      target: "REQUIREMENT",
+      subject: "GPU",
+      predicate: "identity",
+      operator: "NEQ",
+      strength: "HARD",
+      value: {kind: RequirementValueKind.Reference, variantId},
+    },
+    t,
+    "vi",
+    new Map([[variantId, "ASUS RTX 4060 Dual"]]),
+  );
+  expect(excludedIdentity).toEqual({
+    label: "Card đồ họa (GPU) · Linh kiện cố định",
+    value: "Không dùng ASUS RTX 4060 Dual",
+    isClear: false,
+    isSoft: false,
+  });
 });
