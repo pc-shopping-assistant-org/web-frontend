@@ -11,6 +11,10 @@ export type AdminPaymentDto = {
   createdAt?: string | null;
   updatedAt?: string | null;
   updatedBy?: string | null;
+  refundPending?: boolean;
+  orderStatus?: string | null;
+  refundedAt?: string | null;
+  refundedAmount?: number | null;
 };
 
 /** payment-service page of the shop: by page number, with totals. */

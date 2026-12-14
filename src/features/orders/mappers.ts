@@ -197,6 +197,9 @@ export function mapOrderDetail(dto: OrderDetailDto): OrderDetail {
     invoiceNumber: dto.invoiceNumber,
     status: dto.status,
     cancellationReason: dto.cancellationReason ?? undefined,
+    refundEligible: dto.refundEligible,
+    shipmentReturnRequired: dto.shipmentReturnRequired,
+    shipmentReturnedAt: dto.shipmentReturnedAt ?? undefined,
     recipientName: dto.recipientName ?? undefined,
     recipientPhone: dto.recipientPhone ?? undefined,
     deliveryAddress: dto.deliveryAddress ?? undefined,
@@ -215,6 +218,7 @@ export function mapOrderDetail(dto: OrderDetailDto): OrderDetail {
       status: payment.status,
       paidAt: payment.paidAt ?? undefined,
       createdAt: payment.createdAt ?? undefined,
+      refundedAt: payment.refundedAt ?? undefined,
     })),
     createdAt: dto.createdAt ?? undefined,
     deliveredAt: dto.deliveredAt ?? undefined,
@@ -249,6 +253,10 @@ export function mapAdminOrderDetail(dto: AdminOrderDetailDto): AdminOrderDetail 
   return {
     ...mapOrderDetail(dto),
     customerId: dto.customerId ?? undefined,
+    shipmentReturn: dto.shipmentReturn ? {
+      returnedAt: dto.shipmentReturn.returnedAt ?? undefined,
+      items: dto.shipmentReturn.items,
+    } : undefined,
     statusHistory: (dto.statusHistory ?? []).map((change) => ({
       fromStatus: change.fromStatus ?? undefined,
       toStatus: change.toStatus,

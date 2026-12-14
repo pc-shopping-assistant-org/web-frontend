@@ -14,6 +14,10 @@ export function mapAdminPayment(dto: AdminPaymentDto): AdminPayment {
     createdAt: dto.createdAt ?? undefined,
     updatedAt: dto.updatedAt ?? undefined,
     updatedBy: dto.updatedBy ?? undefined,
+    refundPending: dto.refundPending,
+    orderStatus: dto.orderStatus ?? undefined,
+    refundedAt: dto.refundedAt ?? undefined,
+    refundedAmount: dto.refundedAmount ?? undefined,
   };
 }
 

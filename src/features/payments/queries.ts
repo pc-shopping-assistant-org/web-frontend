@@ -33,6 +33,7 @@ export function useUpdateAdminPaymentStatus() {
         qc.invalidateQueries({queryKey: ["payments", "admin", "list"]}),
         qc.invalidateQueries({queryKey: orderKeys.all}),
         qc.invalidateQueries({queryKey: ["admin"]}),
+        qc.invalidateQueries({queryKey: ["dashboard", "refunds"]}),
       ]),
   });
 }
