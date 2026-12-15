@@ -11,6 +11,10 @@ export type AdminPayment = {
   updatedAt?: string;
   /** The employee who last changed it by hand; absent when only the gateway or the system did. */
   updatedBy?: string;
+  refundPending?: boolean;
+  orderStatus?: string;
+  refundedAt?: string;
+  refundedAmount?: number;
 };
 
 export type AdminPaymentPage = {

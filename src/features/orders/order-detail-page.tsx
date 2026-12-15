@@ -210,12 +210,17 @@ export function OrderDetailPage({orderId}: {orderId: string}) {
             <CardContent className="space-y-3">
               {order.payments.length ? (
                 order.payments.map((payment) => (
-                  <div key={payment.id} className="flex items-center justify-between rounded-lg border p-3 text-sm">
-                    <span>{paymentMethodName(payment.paymentMethodId)}</span>
-                    <span className="flex items-center gap-3">
-                      <span>{formatMoney(payment.amount, locale)}</span>
-                      <StatusBadge status={payment.status} />
-                    </span>
+                  <div key={payment.id} className="space-y-2 rounded-lg border p-3 text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span>{paymentMethodName(payment.paymentMethodId)}</span>
+                      <span className="flex items-center gap-3">
+                        <span>{formatMoney(payment.amount, locale)}</span>
+                        <StatusBadge status={payment.status} />
+                      </span>
+                    </div>
+                    {payment.status === PaymentStatus.Paid && order.refundEligible ? (
+                      <p role="status" className="text-muted-foreground">{t("refundPending")}</p>
+                    ) : null}
                   </div>
                 ))
               ) : (
@@ -228,6 +233,9 @@ export function OrderDetailPage({orderId}: {orderId: string}) {
                 </div>
               ) : order.status === OrderStatus.PendingPayment ? (
                 <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("awaitingPayment")}</p>
+              ) : null}
+              {order.shipmentReturnRequired && !order.shipmentReturnedAt ? (
+                <p role="status" className="text-sm text-muted-foreground">{t("awaitingShipmentReturn")}</p>
               ) : null}
             </CardContent>
           </Card>

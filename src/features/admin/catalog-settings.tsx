@@ -147,7 +147,7 @@ function AttributesPanel() {
           </div>
         ) : (
           <div className="overflow-x-auto rounded-xl border">
-            <table className="w-full min-w-[52rem] border-collapse text-sm">
+            <table className="w-full min-w-[44rem] border-collapse text-sm">
               <thead className="bg-muted/50 text-left text-muted-foreground">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-medium">
@@ -158,9 +158,6 @@ function AttributesPanel() {
                   </th>
                   <th scope="col" className="px-4 py-3 font-medium">
                     {tc("values")}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    {tc("usage")}
                   </th>
                   <th scope="col" className="px-4 py-3 font-medium">
                     {tc("actions")}
@@ -186,17 +183,6 @@ function AttributesPanel() {
                     </td>
                     <td className="px-4 py-3">
                       <ValueChips values={attribute.allowedValues} />
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {attribute.filterable ? (
-                          <Badge variant="outline" className="border-primary/30 bg-primary/5 text-primary">{tc("filterable")}</Badge>
-                        ) : null}
-                        {attribute.comparable ? (
-                          <Badge variant="outline" className="border-primary/30 bg-primary/5 text-primary">{tc("comparable")}</Badge>
-                        ) : null}
-                        {!attribute.filterable && !attribute.comparable ? <span className="text-muted-foreground">—</span> : null}
-                      </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -279,9 +265,6 @@ function AttributeDialog({state, onClose}: {state: AttributeDialogState; onClose
     dataType: (editing?.dataType as AttributeDataType | undefined) ?? AttributeDataType.String,
     unit: editing?.unit ?? "",
     allowedValues: (editing?.allowedValues ?? []).join("\n"),
-    aliases: (editing?.aliases ?? []).join(", "),
-    filterable: editing?.filterable ?? false,
-    comparable: editing?.comparable ?? false,
   });
   const [problem, setProblem] = useState<string | null>(null);
   const set = (patch: Partial<typeof form>) => setForm((current) => ({...current, ...patch}));
@@ -298,12 +281,9 @@ function AttributeDialog({state, onClose}: {state: AttributeDialogState; onClose
       displayName: form.displayName.trim(),
       unit: form.unit.trim() || undefined,
       allowedValues,
-      aliases: form.aliases
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean),
-      filterable: form.filterable,
-      comparable: form.comparable,
+      aliases: editing?.aliases ?? [],
+      filterable: editing?.filterable ?? false,
+      comparable: editing?.comparable ?? false,
     };
     try {
       if (editing) await update.mutateAsync({id: editing.id, request: body});
@@ -398,31 +378,6 @@ function AttributeDialog({state, onClose}: {state: AttributeDialogState; onClose
             <p className="text-xs text-muted-foreground">{tc(isEnum ? "allowedValuesHint" : "allowedValuesListHint")}</p>
           </div>
         ) : null}
-        <div className="space-y-2">
-          <Label htmlFor={`${formId}-aliases`}>{tc("aliases")}</Label>
-          <Input id={`${formId}-aliases`} value={form.aliases} onChange={(event) => set({aliases: event.target.value})} />
-          <p className="text-xs text-muted-foreground">{tc("aliasesHint")}</p>
-        </div>
-        <div className="space-y-2.5">
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-            <input
-              type="checkbox"
-              className="size-4 accent-primary"
-              checked={form.filterable}
-              onChange={(event) => set({filterable: event.target.checked})}
-            />
-            {tc("filterableLabel")}
-          </label>
-          <label className="flex cursor-pointer items-center gap-2.5 text-sm">
-            <input
-              type="checkbox"
-              className="size-4 accent-primary"
-              checked={form.comparable}
-              onChange={(event) => set({comparable: event.target.checked})}
-            />
-            {tc("comparableLabel")}
-          </label>
-        </div>
         {problem ? (
           <p role="alert" className="text-sm text-destructive">
             {problem}

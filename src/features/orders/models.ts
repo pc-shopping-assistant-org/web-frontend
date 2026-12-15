@@ -139,6 +139,7 @@ export type OrderPayment = {
   status: string;
   paidAt?: string;
   createdAt?: string;
+  refundedAt?: string;
 };
 
 export type OrderDetail = {
@@ -146,6 +147,9 @@ export type OrderDetail = {
   invoiceNumber: string;
   status: string;
   cancellationReason?: string;
+  refundEligible?: boolean;
+  shipmentReturnRequired?: boolean;
+  shipmentReturnedAt?: string;
   recipientName?: string;
   recipientPhone?: string;
   deliveryAddress?: string;
@@ -211,6 +215,10 @@ export type AdminOrderPage = {
 export type AdminOrderDetail = OrderDetail & {
   customerId?: string;
   statusHistory: OrderStatusChange[];
+  shipmentReturn?: {
+    returnedAt?: string;
+    items: {orderItemId: string; receivedQuantity: number; sellableQuantity: number}[];
+  };
 };
 
 export type AdminInvoiceSummary = {

@@ -7,6 +7,7 @@ import {
   getOrderDashboard,
   getOrderStatusCounts,
   getRevenue,
+  getRefundSummary,
   getStockSummary,
   getTopVariants,
   type DateRange,
@@ -18,6 +19,8 @@ export const dashboardKeys = {
 };
 
 export const useOrderDashboard = () => useQuery({queryKey: ["dashboard", "orders"], queryFn: getOrderDashboard, retry: false});
+
+export const useRefundSummary = () => useQuery({queryKey: ["dashboard", "refunds"], queryFn: getRefundSummary, retry: false});
 
 export const useCustomerSummary = () => useQuery({queryKey: ["dashboard", "customers"], queryFn: getCustomerSummary, retry: false});
 

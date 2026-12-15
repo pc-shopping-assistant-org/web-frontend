@@ -12,7 +12,7 @@ import {StatusBadge} from "@/components/ui/status-badge";
 import type {AdminPayment, AdminPaymentMethod} from "@/features/payments/models";
 import {useAdminPaymentMethods, useAdminPayments, useUpdateAdminPaymentStatus} from "@/features/payments/queries";
 import {Link} from "@/i18n/navigation";
-import {PaymentMethodCode, PaymentStatus} from "@/lib/domain/commerce-enums";
+import {OrderStatus, PaymentMethodCode, PaymentStatus} from "@/lib/domain/commerce-enums";
 import {formatMoney} from "@/lib/format";
 
 import {AdminPagination} from "./admin-pagination";
@@ -193,7 +193,7 @@ function PaymentRow({
   const dateTime = (value: string) =>
     new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {dateStyle: "short", timeStyle: "short"}).format(new Date(value));
   const canCollect = payment.status === PaymentStatus.Pending && method?.code === PaymentMethodCode.Cod;
-  const canRefund = payment.status === PaymentStatus.Paid;
+  const canRefund = payment.status === PaymentStatus.Paid && payment.refundPending === true;
   const when = payment.paidAt ?? payment.createdAt;
 
   return (
@@ -206,6 +206,9 @@ function PaymentRow({
         <Link href={`/admin/orders/${payment.orderId}`} className="font-medium hover:text-primary hover:underline">
           {shortId(payment.orderId)}
         </Link>
+        {payment.orderStatus === OrderStatus.Cancelled ? (
+          <p className="mt-1 text-xs font-medium text-destructive">{t("paymentOrderCancelled")}</p>
+        ) : null}
       </td>
       <td className="px-4 py-3 text-muted-foreground">{method?.name ?? "—"}</td>
       <td className="whitespace-nowrap px-4 py-3 text-right font-medium">{formatMoney(payment.amount, locale)}</td>
@@ -216,6 +219,12 @@ function PaymentRow({
       </td>
       <td className="px-4 py-3">
         <StatusBadge status={payment.status} />
+        {canRefund ? <p className="mt-1 text-xs font-medium text-amber-700 dark:text-amber-300">{t("refundPending")}</p> : null}
+        {payment.refundedAt && payment.refundedAmount !== undefined ? (
+          <p className="mt-1 text-xs text-muted-foreground">
+            {formatMoney(payment.refundedAmount, locale)} · {dateTime(payment.refundedAt)}
+          </p>
+        ) : null}
       </td>
       <td className="px-4 py-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

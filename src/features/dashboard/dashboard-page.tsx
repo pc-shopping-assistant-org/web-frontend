@@ -35,7 +35,7 @@ import {isAdminRole, isEmployeeRole} from "@/lib/auth/roles";
 import {ORDER_STATUS_VALUES} from "@/lib/domain/commerce-enums";
 import {formatMoney} from "@/lib/format";
 
-import {useCustomerSummary, useOrderDashboard, useStockSummary} from "./queries";
+import {useCustomerSummary, useOrderDashboard, useRefundSummary, useStockSummary} from "./queries";
 
 /** The overview: for the admin three parts, each from its own service, so one that is down leaves the others. */
 export function DashboardPage() {
@@ -52,6 +52,7 @@ export function DashboardPage() {
       {admin ? (
         <div className="space-y-8">
           <OrdersSection />
+          <RefundsSection />
           <CustomersSection />
           <StockSection />
         </div>
@@ -106,6 +107,24 @@ function OrdersSection() {
               ))}
             </CardContent>
           </Card>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
+function RefundsSection() {
+  const t = useTranslations("dashboard.refunds");
+  const locale = useLocale();
+  const query = useRefundSummary();
+  return (
+    <Section title={t("title")} loading={query.isPending} error={query.isError ? query.error : undefined}>
+      {query.data ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Metric label={t("today")} value={formatMoney(query.data.refundedToday, locale)}
+            icon={DollarSign} tone="bg-amber-500/10 text-amber-600" />
+          <Metric label={t("month")} value={formatMoney(query.data.refundedThisMonth, locale)}
+            icon={CircleDollarSign} tone="bg-amber-500/10 text-amber-600" />
         </div>
       ) : null}
     </Section>

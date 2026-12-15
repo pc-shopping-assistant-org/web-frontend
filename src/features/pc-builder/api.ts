@@ -1,4 +1,5 @@
 import {backendFetch} from "@/lib/api/client";
+import type {CategoryTree} from "@/features/catalog/models";
 import {CheckVerdict, coreSlots, optionalSlots, type PickerSort, type Selection, type Slot} from "./contracts";
 import type {BuildQuote, Part} from "./models";
 import {checkCandidates, checkCompatibility} from "./compatibility-api";
@@ -6,20 +7,19 @@ import type {ProductDetailDto} from "@/features/catalog/contracts/dto";
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-export const SLOT_CATEGORY_MAP: Record<Slot, string> = {
-  CPU: "01a1ac19-709a-7526-a770-4ed11b3772ed",
-  MAINBOARD: "01a1ac19-709b-76c2-91cf-a7da16d9880d",
-  RAM: "01a1ac19-709b-78dd-abce-e65218c62954",
-  GPU: "01a1ac19-709b-795f-b826-c680ea79c371",
-  PSU: "01a1ac19-709b-7b46-a896-a1378a7b4977",
-  CASE: "01a1ac19-709b-7ca4-a716-181b26ea8efc",
-  COOLER: "01a1ac19-709b-7d20-af45-013045962465",
-  SSD: "01a1ac19-709b-7d7c-a911-284fb49b031a",
-  MONITOR: "01a1ac19-709b-7dd7-93be-7c74a4a480cf",
-  MOUSE: "01a1ac19-709b-7e2f-9ad7-580e5acb5817",
-  KEYBOARD: "01a1ac19-709b-7e84-8fef-0f6bb5408b50",
-  HEADSET: "01a1ac19-709b-7f5b-aa01-e02c9e64951a",
-};
+export function findSlotCategoryId(categories: readonly CategoryTree[], slot: Slot): string | undefined {
+  // The storage slot covers both SSD and HDD when the catalog groups them together.
+  const hardwareType = slot === "SSD" ? "STORAGE" : slot;
+  const byType = new Map<string, string>();
+  const bySlug = new Map<string, string>();
+  for (let level = categories; level.length > 0; level = level.flatMap(({children}) => children)) {
+    for (const category of level) {
+      if (category.hardwareType && !byType.has(category.hardwareType)) byType.set(category.hardwareType, category.id);
+      if (category.seoName) bySlug.set(category.seoName, category.id);
+    }
+  }
+  return byType.get(hardwareType) ?? bySlug.get(hardwareType.toLowerCase()) ?? byType.get(slot) ?? bySlug.get(slot.toLowerCase());
+}
 
 // Global cache of parts by ID (both variantId and productId)
 const partCache = new Map<string, Part>();
@@ -105,8 +105,7 @@ export type PickerBrand = {id: string; name: string};
  * One page of the products for a PC slot, filtered and ordered by catalog-service itself, so a category of any size
  * pages without being loaded whole.
  */
-export async function getComponentPage(slot: Slot, query: PickerQuery, signal?: AbortSignal): Promise<PickerPage> {
-  const categoryId = SLOT_CATEGORY_MAP[slot];
+export async function getComponentPage(slot: Slot, categoryId: string, query: PickerQuery, signal?: AbortSignal): Promise<PickerPage> {
   const params = new URLSearchParams({
     categoryId,
     limit: String(PICKER_PAGE_SIZE),
@@ -125,8 +124,7 @@ export async function getComponentPage(slot: Slot, query: PickerQuery, signal?: 
 }
 
 /** Brands that sell in a slot's category, for the picker's brand filter. */
-export async function getBrands(slot: Slot, signal?: AbortSignal): Promise<PickerBrand[]> {
-  const categoryId = SLOT_CATEGORY_MAP[slot];
+export async function getBrands(categoryId: string, signal?: AbortSignal): Promise<PickerBrand[]> {
   const brands = await backendFetch<{id: string; name: string}[]>(`/catalog-service/brands?categoryId=${categoryId}`, {signal});
   return Array.isArray(brands) ? brands.map(({id, name}) => ({id, name})) : [];
 }
@@ -134,14 +132,16 @@ export async function getBrands(slot: Slot, signal?: AbortSignal): Promise<Picke
 /**
  * Fetch real accessory components from catalog-service.
  */
-export async function getAccessories(signal?: AbortSignal): Promise<Part[]> {
+export async function getAccessories(categoryIds: Partial<Record<Slot, string>>, signal?: AbortSignal): Promise<Part[]> {
   const results = await Promise.all(
-    optionalSlots.map((slot) =>
-      backendFetch<SnapshotPageResponse>(
-        `/catalog-service/products/snapshot?categoryId=${SLOT_CATEGORY_MAP[slot]}&limit=20`,
+    optionalSlots.map((slot) => {
+      const categoryId = categoryIds[slot];
+      if (!categoryId) return [];
+      return backendFetch<SnapshotPageResponse>(
+        `/catalog-service/products/snapshot?categoryId=${categoryId}&limit=20`,
         {signal},
-      ).then((res) => (res?.items ? res.items.flatMap((p) => mapSnapshotProductToParts(p, slot)) : [])),
-    ),
+      ).then((res) => (res?.items ? res.items.flatMap((p) => mapSnapshotProductToParts(p, slot)) : []));
+    }),
   );
   return results.flat();
 }

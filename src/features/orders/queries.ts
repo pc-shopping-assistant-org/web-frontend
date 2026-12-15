@@ -20,11 +20,12 @@ import {
   getVnpayResult,
   getShippingMethods,
   previewDiscounts,
+  receiveCancelledShipment,
   type AdminInvoiceFilters,
   type AdminOrderFilters,
   type OrderFilters,
 } from "./api";
-import type {DiscountPreviewRequest} from "./contracts/requests";
+import type {DiscountPreviewRequest, ReceiveCancelledShipment} from "./contracts/requests";
 
 export const orderKeys = {
   all: ["orders"] as const,
@@ -124,7 +125,11 @@ function useAdminOrderMutation<TVariables>(mutationFn: (variables: TVariables) =
   const qc = useQueryClient();
   return useMutation({
     mutationFn,
-    onSettled: () => Promise.all([qc.invalidateQueries({queryKey: orderKeys.all}), qc.invalidateQueries({queryKey: ["admin"]})]),
+    onSettled: () => Promise.all([
+      qc.invalidateQueries({queryKey: orderKeys.all}),
+      qc.invalidateQueries({queryKey: ["admin"]}),
+      qc.invalidateQueries({queryKey: ["payments", "admin", "list"]}),
+    ]),
   });
 }
 export function useAdvanceOrder() {
@@ -132,6 +137,10 @@ export function useAdvanceOrder() {
 }
 export function useCancelOrderAsAdmin() {
   return useAdminOrderMutation(({orderId, reason}: {orderId: string; reason: string}) => cancelOrderAsAdmin(orderId, reason));
+}
+
+export function useReceiveCancelledShipment(orderId: string) {
+  return useAdminOrderMutation((receipt: ReceiveCancelledShipment) => receiveCancelledShipment(orderId, receipt));
 }
 /** Asks for the VNPAY pay URL of a payment; the caller sends the browser there. */
 export function useCreateVnpayUrl() {
