@@ -13,9 +13,11 @@ import {Select} from "@/components/ui/select";
 import {Skeleton} from "@/components/ui/skeleton";
 import {Tabs, TabsList, TabsTrigger} from "@/components/ui/tabs";
 import {ToggleGroup, ToggleGroupItem} from "@/components/ui/toggle-group";
+import {getCategories} from "@/features/catalog/api";
+import {catalogKeys} from "@/features/catalog/queries";
 import {Link} from "@/i18n/navigation";
 import {formatMoney} from "@/lib/format";
-import {getAccessories, getQuote} from "./api";
+import {findSlotCategoryId, getAccessories, getQuote} from "./api";
 import {BuilderTab, BuildGoal, buildGoals, coreSlots, MAX_QUANTITY, optionalSlots, selectionSchema, slots, type Selection, type Slot} from "./contracts";
 import {copy} from "./copy";
 import {AutoOptimizeDialog} from "./auto-optimize-dialog";
@@ -54,9 +56,15 @@ export function BuilderPage({initialSelection = {}, invalidLink = false}: {initi
   const [notice, setNotice] = useState(invalidLink ? t.invalid : "");
   const [shareLink, setShareLink] = useState("");
 
+  const categories = useQuery({queryKey: catalogKeys.categories, queryFn: getCategories, staleTime: 300_000});
+  const categoryIds = useMemo(
+    () => Object.fromEntries(slots.map((slot) => [slot, findSlotCategoryId(categories.data ?? [], slot)])),
+    [categories.data],
+  );
   const accessories = useQuery({
-    queryKey: ["pc-builder", "accessories"],
-    queryFn: ({signal}) => getAccessories(signal),
+    queryKey: ["pc-builder", "accessories", categoryIds],
+    queryFn: ({signal}) => getAccessories(categoryIds, signal),
+    enabled: !!categories.data,
     staleTime: 60_000,
   });
 
@@ -405,17 +413,17 @@ export function BuilderPage({initialSelection = {}, invalidLink = false}: {initi
                 </div>
               </div>
 
-              {accessories.isPending ? (
-                <Skeleton className="mt-4 h-28 rounded-xl" />
-              ) : accessories.isError ? (
+              {(categories.isError && !categories.data) || accessories.isError ? (
                 <Alert variant="destructive" className="mt-4 rounded-xl border-destructive/20 bg-destructive/5">
                   <AlertDescription className="flex items-center justify-between gap-2 text-xs text-destructive">
                     <span>{t.error}</span>
-                    <Button variant="ghost" size="sm" onClick={() => void accessories.refetch()}>
+                    <Button variant="ghost" size="sm" onClick={() => void (categories.data ? accessories.refetch() : categories.refetch())}>
                       {t.retry}
                     </Button>
                   </AlertDescription>
                 </Alert>
+              ) : accessories.isPending ? (
+                <Skeleton className="mt-4 h-28 rounded-xl" />
               ) : (
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {optionalSlots.map((value) => {
@@ -508,6 +516,9 @@ export function BuilderPage({initialSelection = {}, invalidLink = false}: {initi
         open={pickerOpen}
         onOpenChange={setPickerOpen}
         slot={pickerSlot}
+        categoryId={pickerSlot ? categoryIds[pickerSlot] : undefined}
+        categoriesLoading={categories.isPending}
+        retryCategories={categories.isError && !categories.data ? categories.refetch : undefined}
         selection={selection}
         onSelect={handleSelect}
         t={t}

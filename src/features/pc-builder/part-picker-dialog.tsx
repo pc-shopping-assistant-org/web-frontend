@@ -1,7 +1,7 @@
 "use client";
 
 import {IconSearch, IconX} from "@tabler/icons-react";
-import {keepPreviousData, useQuery} from "@tanstack/react-query";
+import {useQuery} from "@tanstack/react-query";
 import {useEffect, useMemo, useState} from "react";
 
 import {Alert, AlertDescription, AlertTitle} from "@/components/ui/alert";
@@ -33,6 +33,9 @@ export function PartPickerDialog({
   open,
   onOpenChange,
   slot,
+  categoryId,
+  categoriesLoading,
+  retryCategories,
   selection,
   onSelect,
   t,
@@ -41,6 +44,9 @@ export function PartPickerDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
   slot: Slot | null;
+  categoryId?: string;
+  categoriesLoading: boolean;
+  retryCategories?: () => void;
   selection: Selection;
   onSelect: (slot: Slot, partId: string) => void;
   t: BuilderCopy;
@@ -58,20 +64,23 @@ export function PartPickerDialog({
 
   // The catalog filters, orders and pages; this dialog only asks for one page at a time.
   const catalog = useQuery({
-    queryKey: ["pc-builder", "components", slot, page, keyword, brand, sort],
+    queryKey: ["pc-builder", "components", slot, categoryId, page, keyword, brand, sort],
     queryFn: ({signal}) =>
-      slot
-        ? getComponentPage(slot, {page, keyword, brandId: brand || undefined, sort}, signal)
+      slot && categoryId
+        ? getComponentPage(slot, categoryId, {page, keyword, brandId: brand || undefined, sort}, signal)
         : Promise.resolve({parts: [], totalPages: 1, totalElements: 0}),
-    enabled: Boolean(slot && open),
+    enabled: Boolean(slot && categoryId && open),
     staleTime: 60_000,
-    placeholderData: keepPreviousData,
+    placeholderData: (previousData, previousQuery) => {
+      const [, , previousSlot, previousCategoryId] = previousQuery?.queryKey ?? [];
+      return previousSlot === slot && previousCategoryId === categoryId ? previousData : undefined;
+    },
   });
 
   const brands = useQuery({
-    queryKey: ["pc-builder", "brands", slot],
-    queryFn: ({signal}) => (slot ? getBrands(slot, signal) : Promise.resolve([])),
-    enabled: Boolean(slot && open),
+    queryKey: ["pc-builder", "brands", categoryId],
+    queryFn: ({signal}) => (categoryId ? getBrands(categoryId, signal) : Promise.resolve([])),
+    enabled: Boolean(categoryId && open),
     staleTime: 5 * 60_000,
   });
 
@@ -93,18 +102,20 @@ export function PartPickerDialog({
 
   if (!slot) return null;
 
+  function handleOpenChange(next: boolean) {
+    if (!next) {
+      setSearch("");
+      setBrand("");
+      setPage(0);
+    }
+    onOpenChange(next);
+  }
+
   return (
     <DialogRoot
       modal={false}
       open={open}
-      onOpenChange={(next) => {
-        if (!next) {
-          setSearch("");
-          setBrand("");
-          setPage(0);
-        }
-        onOpenChange(next);
-      }}
+      onOpenChange={handleOpenChange}
     >
       <DialogContent
         aria-labelledby="dialog-slot-title"
@@ -250,7 +261,7 @@ export function PartPickerDialog({
 
               {/* Grid or Empty / Loading state */}
               <div className="flex-1 overflow-y-auto p-4 sm:p-5">
-                {(catalog.isError || candidates.isError) && (
+                {(retryCategories || catalog.isError || brands.isError || candidates.isError) && (
                   <Alert variant="destructive" className="mb-4 rounded-xl border-destructive/20 bg-destructive/10 p-4">
                     <AlertTitle className="text-xs font-semibold">{t.error}</AlertTitle>
                     <AlertDescription>
@@ -259,8 +270,10 @@ export function PartPickerDialog({
                         size="sm"
                         className="mt-2"
                         onClick={() => {
-                          void catalog.refetch();
-                          void candidates.refetch();
+                          if (retryCategories) retryCategories();
+                          if (catalog.isError) void catalog.refetch();
+                          if (brands.isError) void brands.refetch();
+                          if (candidates.isError) void candidates.refetch();
                         }}
                       >
                         {t.retry}
@@ -269,14 +282,14 @@ export function PartPickerDialog({
                   </Alert>
                 )}
 
-                {catalog.isPending ? (
+                {categoriesLoading || (categoryId && catalog.isPending) ? (
                   <div aria-label={t.loading} className="grid gap-3 sm:grid-cols-2">
                     {[1, 2, 3, 4, 5, 6].map((i) => (
                       <Skeleton key={i} className="h-44 rounded-xl" />
                     ))}
                   </div>
                 ) : visibleParts.length === 0 ? (
-                  <div className="py-20 text-center text-sm text-muted-foreground">{t.empty}</div>
+                  !retryCategories && !catalog.isError && <div className="py-20 text-center text-sm text-muted-foreground">{t.empty}</div>
                 ) : (
                   <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     {visibleParts.map((part) => (
@@ -289,7 +302,7 @@ export function PartPickerDialog({
                         money={money}
                         onSelect={() => {
                           onSelect(slot, part.id);
-                          onOpenChange(false);
+                          handleOpenChange(false);
                         }}
                       />
                     ))}
