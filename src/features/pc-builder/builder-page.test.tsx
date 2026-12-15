@@ -26,6 +26,14 @@ const testData = vi.hoisted(() => {
 });
 
 vi.mock("next-intl", () => ({useLocale: () => "vi"}));
+vi.mock("@/features/catalog/api", () => ({
+  getCategories: async () => [
+    {id: "catalog-cpu", name: "CPU", hardwareType: "CPU", children: []},
+    {id: "catalog-mainboard", name: "Mainboard", hardwareType: "MAINBOARD", children: []},
+    {id: "catalog-ram", name: "RAM", hardwareType: "RAM", children: []},
+    {id: "catalog-mouse", name: "Chuột", hardwareType: "MOUSE", children: []},
+  ],
+}));
 vi.mock("@/i18n/navigation", () => ({
   Link: ({children, href, ...props}: {children: React.ReactNode; href: string}) => (
     <a href={href} {...props}>
@@ -33,13 +41,14 @@ vi.mock("@/i18n/navigation", () => ({
     </a>
   ),
 }));
-vi.mock("./api", () => ({
-  getComponentPage: async (slot: string) => {
-    const parts = testData.parts.filter((part) => part.slot === slot);
+vi.mock("./api", async (importOriginal) => ({
+  ...await importOriginal<typeof import("./api")>(),
+  getComponentPage: async (slot: string, categoryId: string) => {
+    const parts = testData.parts.filter((part) => part.slot === slot && categoryId === `catalog-${slot.toLowerCase()}`);
     return {parts, totalPages: 1, totalElements: parts.length};
   },
-  getBrands: async (slot: string) =>
-    [...new Set(testData.parts.filter((part) => part.slot === slot).map((part) => part.brand))].map((name) => ({id: name, name})),
+  getBrands: async (categoryId: string) =>
+    [...new Set(testData.parts.filter((part) => categoryId === `catalog-${part.slot.toLowerCase()}`).map((part) => part.brand))].map((name) => ({id: name, name})),
   getAccessories: async () => [testData.parts.find((part) => part.id === testData.ids.mouseLogitech)!],
   getQuote: async (selection: Record<string, string>) => {
     const parts = testData.parts.filter((part) => Object.values(selection).includes(part.id));

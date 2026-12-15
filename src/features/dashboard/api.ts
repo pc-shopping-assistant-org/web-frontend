@@ -27,6 +27,10 @@ export async function getOrderDashboard() {
   return mapOrderDashboard(await backendFetch<OrderDashboardDto>(`${ORDER}/dashboard`));
 }
 
+export async function getRefundSummary() {
+  return backendFetch<{refundedToday: number; refundedThisMonth: number}>("/payment-service/payments/admin/refund-summary");
+}
+
 export async function getCustomerSummary() {
   return mapCustomerSummary(await backendFetch<CustomerSummaryDto>("/identity-service/customers/summary"));
 }

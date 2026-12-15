@@ -53,6 +53,7 @@ export function PcBuildSummary({
   const purchaseableParts = build.parts.filter(
     (part) => Boolean(part.variantId) && !part.owned
   );
+  const ownedCount = build.parts.filter((part) => part.owned).length;
 
   const builderSelection: Selection = {};
   for (const part of build.parts) {
@@ -207,9 +208,9 @@ export function PcBuildSummary({
                     <span className="text-xs font-bold uppercase tracking-wider text-foreground">
                       {t("total")}
                     </span>
-                    {purchaseableParts.length < build.parts.length ? (
+                    {ownedCount > 0 ? (
                       <span className="text-[11px] font-normal text-muted-foreground">
-                        {t("ownedExcluded", {count: build.parts.length - purchaseableParts.length})}
+                        {t("ownedExcluded", {count: ownedCount})}
                       </span>
                     ) : null}
                   </div>
@@ -235,9 +236,9 @@ export function PcBuildSummary({
             <div className="text-2xl font-black text-primary tracking-tight">
               {formatMoney(build.totalSpending, locale)}
             </div>
-            {purchaseableParts.length < build.parts.length && (
+            {ownedCount > 0 && (
               <span className="text-xs text-muted-foreground">
-                {t("ownedExcluded", {count: build.parts.length - purchaseableParts.length})}
+                {t("ownedExcluded", {count: ownedCount})}
               </span>
             )}
           </div>

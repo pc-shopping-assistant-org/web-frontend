@@ -171,7 +171,9 @@ export function AdminOrderStatusControl({
             <div>
               <p className="eyebrow">{t("orderDetail")}</p>
               <h2 className="mt-2 text-xl font-semibold">{t("cancelOrder")}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{t("cancelReasonPrompt")}</p>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {t(status === OrderStatus.Shipping ? "cancelShippingReasonPrompt" : "cancelReasonPrompt")}
+              </p>
             </div>
             <div className="space-y-2">
               <Label htmlFor={`cancel-reason-${orderId}`}>{t("reason")}</Label>

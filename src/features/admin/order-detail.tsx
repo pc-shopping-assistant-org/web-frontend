@@ -30,6 +30,7 @@ import {formatMoney} from "@/lib/format";
 import {cn} from "@/lib/utils";
 
 import {BackLink, Failure, Loading, SummaryLine} from "./detail-kit";
+import {ShipmentReturn} from "./shipment-return";
 
 /**
  * Copy to clipboard button with inline check feedback
@@ -299,6 +300,8 @@ export function AdminOrderDetailPage({orderId}: {orderId: string}) {
           </div>
         </div>
       ) : null}
+
+      {item.shipmentReturn ? <ShipmentReturn order={item} /> : null}
 
       {/* Order Progress Stepper */}
       <OrderProgressStepper

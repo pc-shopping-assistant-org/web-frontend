@@ -21,6 +21,7 @@ export type OrderPaymentDto = {
   status: string;
   paidAt?: string | null;
   createdAt?: string | null;
+  refundedAt?: string | null;
 };
 
 /** An order line exactly as it was when the order was placed. */
@@ -41,6 +42,9 @@ export type OrderDetailDto = {
   invoiceNumber: string;
   status: string;
   cancellationReason?: string | null;
+  refundEligible?: boolean;
+  shipmentReturnRequired?: boolean;
+  shipmentReturnedAt?: string | null;
   recipientName?: string | null;
   recipientPhone?: string | null;
   deliveryAddress?: string | null;
@@ -115,6 +119,10 @@ export type OrderStatusChangeDto = {
 export type AdminOrderDetailDto = OrderDetailDto & {
   customerId?: string | null;
   statusHistory?: OrderStatusChangeDto[] | null;
+  shipmentReturn?: {
+    returnedAt?: string | null;
+    items: {orderItemId: string; receivedQuantity: number; sellableQuantity: number}[];
+  } | null;
 };
 
 /** One row of the invoice list of the shop: a completed order. */

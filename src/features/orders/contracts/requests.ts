@@ -51,6 +51,15 @@ export const adminCancelOrderRequestSchema = z
   })
   .strict();
 
+const shipmentReceiptLineSchema = z.object({
+  orderItemId: uuid,
+  receivedQuantity: z.number().int().nonnegative(),
+  sellableQuantity: z.number().int().nonnegative(),
+}).strict();
+
+export const receiveCancelledShipmentSchema = z.object({items: z.array(shipmentReceiptLineSchema).min(1)}).strict();
+export type ReceiveCancelledShipment = z.infer<typeof receiveCancelledShipmentSchema>;
+
 /** What the promotion-service needs to price a cart: the lines with their category, and an optional voucher. */
 export const discountPreviewRequestSchema = z
   .object({

@@ -82,4 +82,53 @@ it("pre-fills the /build-pc link with variant IDs and maps STORAGE to SSD", () =
   expect(totalPriceCell?.className).toContain("sticky");
   expect(totalPriceCell?.className).toContain("right-0");
   expect(totalPriceCell?.textContent).toContain("10.000.000");
+  expect(screen.queryByText(/Đã trừ/)).not.toBeInTheDocument();
+});
+
+it("does not count synthetic integrated GPU as an owned part, only actual owned parts", () => {
+  const cpuVariantId = "11111111-1111-4111-8111-111111111111";
+  const ssdVariantId = "22222222-2222-4222-8222-222222222222";
+  render(
+    <QueryClientProvider client={testQueryClient}>
+      <NextIntlClientProvider
+        locale="vi"
+        messages={{
+          assistant: {
+            build: {
+              title: "Cấu hình PC tối ưu",
+              subtitle: "Tương thích",
+              compatible: "100% Tương thích",
+              colSlot: "Linh kiện",
+              colProduct: "Tên sản phẩm",
+              colPrice: "Đơn giá",
+              owned: "Đã có",
+              pinned: "Cố định",
+              total: "Tổng",
+              ownedExcluded: "Đã trừ {count} linh kiện bạn đã có sẵn",
+              addAll: "Thêm toàn bộ",
+              adding: "Đang thêm {done}/{total}",
+              added: "Đã thêm {count}",
+              openBuilder: "Tự tùy chỉnh thêm",
+              slots: {CPU: "CPU", GPU: "Card đồ họa", STORAGE: "Ổ cứng"},
+            },
+          },
+        }}
+      >
+        <PcBuildSummary
+          build={{
+            stale: false,
+            totalSpending: 7000000,
+            parts: [
+              {slot: "CPU", name: "AMD Ryzen 9 7900X", variantId: cpuVariantId, spending: 7000000, owned: false, pinned: false},
+              {slot: "GPU", name: "Đồ họa tích hợp CPU", variantId: null, spending: 0, owned: false, pinned: false},
+              {slot: "STORAGE", name: "Samsung 980 PRO 1TB", variantId: ssdVariantId, spending: 0, owned: true, pinned: false},
+            ],
+          }}
+        />
+      </NextIntlClientProvider>
+    </QueryClientProvider>,
+  );
+
+  expect(screen.getAllByText(/Đã trừ 1 linh kiện bạn đã có sẵn/).length).toBeGreaterThan(0);
+  expect(screen.queryByText(/Đã trừ 2/)).not.toBeInTheDocument();
 });

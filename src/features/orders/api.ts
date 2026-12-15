@@ -24,13 +24,14 @@ import {
   mapOrderDetail,
   mapOrderSummaryPage,
 } from "@/features/orders/mappers";
-import type {CreateOrderRequest, DiscountPreviewRequest} from "@/features/orders/contracts/requests";
+import type {CreateOrderRequest, DiscountPreviewRequest, ReceiveCancelledShipment} from "@/features/orders/contracts/requests";
 import {
   adminCancelOrderRequestSchema,
   advanceOrderRequestSchema,
   cancelOrderRequestSchema,
   createOrderRequestSchema,
   discountPreviewRequestSchema,
+  receiveCancelledShipmentSchema,
 } from "@/features/orders/contracts/requests";
 import type {VnpayResult} from "@/features/orders/models";
 import {parseRequest} from "@/lib/api/parse-request";
@@ -72,6 +73,14 @@ export async function getOrder(orderId: string) {
 export async function cancelOrder(orderId: string, reason?: string) {
   const payload = parseRequest(cancelOrderRequestSchema, reason ? {reason} : {});
   await backendFetch<OrderDetailDto>(`${ORDER}/orders/${encodeURIComponent(orderId)}/cancel`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function receiveCancelledShipment(orderId: string, request: ReceiveCancelledShipment) {
+  const payload = parseRequest(receiveCancelledShipmentSchema, request);
+  await backendFetch<void>(`${ORDER}/orders/admin/${encodeURIComponent(orderId)}/receive-cancelled-shipment`, {
     method: "POST",
     body: JSON.stringify(payload),
   });
