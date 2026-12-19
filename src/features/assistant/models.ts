@@ -37,8 +37,12 @@ export type StatefulProposal = {
   changes: ProposalChange[];
 };
 
+export type AnswerPresentation = {narrative: string; details: string[]};
+
 export type ChatData = {
   answer: string;
+  /** Present when the server separated the narrative from blocks the cards already carry. */
+  presentation?: AnswerPresentation;
   conversation_id: string;
   intent: string;
   products: AssistantProduct[];

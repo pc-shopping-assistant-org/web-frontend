@@ -17,6 +17,12 @@ export const productCardStreamSchema = z
   })
   .passthrough();
 
+/** Validated narrative + the canonical blocks no card carries; `answer` stays the full text. */
+export const answerPresentationSchema = z.object({
+  narrative: z.string(),
+  details: z.array(z.string()).default([]),
+});
+
 const chatDataStreamSchema = z
   .object({
     conversation_id: z.uuid(),

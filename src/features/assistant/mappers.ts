@@ -7,7 +7,7 @@ import type {
   SearchDataDto,
 } from "@/features/assistant/contracts/dto";
 import type {SpecLabels} from "@/features/catalog/api";
-import type {AssistantProduct, ChatData, CompareData, ConsultData, EvaluateData, SearchData} from "@/features/assistant/models";
+import type {AnswerPresentation, AssistantProduct, ChatData, CompareData, ConsultData, EvaluateData, SearchData} from "@/features/assistant/models";
 import type {StatefulTurnResult} from "./contracts/stateful";
 import {AiMode, RequirementValueKind} from "@/lib/domain/assistant-enums";
 
@@ -18,6 +18,7 @@ export function mapStatefulTurn(dto: StatefulTurnResult): ChatData {
     answer: dto.answer,
     intent: AiMode.Chat,
     products: dto.products.map(mapProductCard),
+    presentation: dto.presentation ?? undefined,
     stateful: {
       revision: dto.revision,
       taskKinds: dto.flexible?.task_outcomes.map((outcome) => outcome.kind) ?? [],
@@ -74,6 +75,12 @@ export function mapStatefulTurn(dto: StatefulTurnResult): ChatData {
         : null,
     },
   };
+}
+
+/** What the transcript shows: narrative + details beside the cards, or the full answer (legacy/absent). */
+export function answerMarkdown(response: {answer: string; presentation?: AnswerPresentation}): string {
+  const presentation = response.presentation;
+  return presentation ? [presentation.narrative, ...presentation.details].join("\n\n") : response.answer;
 }
 
 const text = (value?: string | null) => value?.trim() ?? "";

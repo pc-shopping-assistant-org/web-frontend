@@ -65,3 +65,20 @@ it("preserves attached product identities on historical user messages", async ()
   const history = await loadConversationHistory(cid);
   expect(history.turns[0]).toMatchObject({prompt: "Giải thích sản phẩm", selectedProductIds: [productId]});
 });
+
+it("restores an older turn's narrative/details exactly as the live result showed them", async () => {
+  const presentation = {narrative: "Chọn G435 nếu cần nhẹ.", details: ["*Lưu ý: thiếu thông số.*"]};
+  const latest = {...final, run_id: pendingId, result: {...final.result, run: {...run, run_id: pendingId}, answer: "Hai", presentation: {narrative: "Hai", details: []}}};
+  const fetch = vi.fn()
+    .mockResolvedValueOnce(Response.json(envelope({items: [
+      {run_id: rid, role: "user", content: "So sánh"},
+      {run_id: rid, role: "assistant", content: "Chọn G435 nếu cần nhẹ.\n\n- **G435** — 1 VND", presentation},
+      {run_id: pendingId, role: "user", content: "Còn lại?"},
+      {run_id: pendingId, role: "assistant", content: "Hai"},
+    ], next_cursor: null})))
+    .mockResolvedValueOnce(Response.json(envelope(latest)));
+  vi.stubGlobal("fetch", fetch);
+  const history = await loadConversationHistory(cid);
+  expect(history.turns[0].response).toMatchObject({presentation});
+  expect(history.turns[1].response).toMatchObject({answer: "Hai", presentation: {narrative: "Hai", details: []}});
+});

@@ -2,7 +2,7 @@ import {expect, it} from "vitest";
 
 import {AssistantTaskKind, FlexibleTurnStatus, RequirementOperation, RequirementValueKind} from "@/lib/domain/assistant-enums";
 import {formatProposalChange} from "./components/proposal-card";
-import {mapProductCard, mapStatefulTurn, orderedSpecs, specDisplay, specLabel} from "./mappers";
+import {answerMarkdown, mapProductCard, mapStatefulTurn, orderedSpecs, specDisplay, specLabel} from "./mappers";
 
 it("keeps an unavailable AI catalog price unknown instead of showing zero", () => {
   expect(mapProductCard({name: "GPU", list_price: null}).list_price).toBeUndefined();
@@ -256,4 +256,11 @@ it("maps proposal changes into structured items and formats them for humans with
     isClear: false,
     isSoft: false,
   });
+});
+
+it("shows narrative then details when the server separated them, else the full answer", () => {
+  const presentation = {narrative: "Chọn G435 nếu cần nhẹ.", details: ["*Lưu ý: thiếu thông số.*"]};
+  expect(answerMarkdown({answer: "full canonical text", presentation})).toBe("Chọn G435 nếu cần nhẹ.\n\n*Lưu ý: thiếu thông số.*");
+  expect(answerMarkdown({answer: "full canonical text"})).toBe("full canonical text");
+  expect(answerMarkdown({answer: "full canonical text", presentation: {narrative: "Chỉ lời văn", details: []}})).toBe("Chỉ lời văn");
 });

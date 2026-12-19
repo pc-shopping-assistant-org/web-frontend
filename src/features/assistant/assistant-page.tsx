@@ -48,7 +48,7 @@ import type {AssistantProduct, ChatTurn} from "./models";
 import {PcBuildSummary} from "./components/pc-build-summary";
 import {ProposalCard} from "./components/proposal-card";
 import {ProductQuickViewDialog} from "./components/product-quick-view-dialog";
-import {orderedSpecs, specDisplay, specLabel} from "./mappers";
+import {answerMarkdown, orderedSpecs, specDisplay, specLabel} from "./mappers";
 import {MessageAttachments} from "./components/message-attachments";
 import styles from "./assistant-page.module.css";
 
@@ -1025,7 +1025,7 @@ function ChatTranscript({
                       {t("assistantLabel")}
                     </div>
                     <AssistantMarkdown products={products}>
-                      {"answer" in turn.response ? turn.response.answer : t("noAnswer")}
+                      {"answer" in turn.response ? answerMarkdown(turn.response) : t("noAnswer")}
                     </AssistantMarkdown>
                   </BubbleContent>
                 </Bubble>
