@@ -746,7 +746,9 @@
         "description": "Understand strengths and trade-offs.",
         "placeholder": "What should I know before buying?"
       }
-    }
+    },
+    "price": "Price",
+    "availability": "Availability"
   },
   "admin": {
     "label": "Store administration",

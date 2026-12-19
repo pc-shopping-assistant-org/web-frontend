@@ -10,6 +10,8 @@ export const productCardStreamSchema = z
     list_price: z.number().nullable().optional(),
     image_url: z.string().nullable().optional(),
     status: z.string().nullable().optional(),
+    in_stock: z.boolean().nullable().optional(),
+    category_id: z.uuid().nullable().optional(),
     specifications: z.record(z.string(), z.unknown()).default({}),
     description: z.string().nullable().optional(),
   })

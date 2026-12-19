@@ -6,6 +6,7 @@ import type {
   ProductComparisonDto,
   SearchDataDto,
 } from "@/features/assistant/contracts/dto";
+import type {SpecLabels} from "@/features/catalog/api";
 import type {AssistantProduct, ChatData, CompareData, ConsultData, EvaluateData, SearchData} from "@/features/assistant/models";
 import type {StatefulTurnResult} from "./contracts/stateful";
 import {AiMode, RequirementValueKind} from "@/lib/domain/assistant-enums";
@@ -85,6 +86,8 @@ export function mapProductCard(dto: ProductCardDto): AssistantProduct {
     image_url: text(dto.image_url),
     description: text(dto.description),
     list_price: dto.list_price ?? undefined,
+    in_stock: dto.in_stock ?? undefined,
+    category_id: dto.category_id ?? undefined,
     specifications: dto.specifications ?? {},
     status: text(dto.status),
   };
@@ -127,6 +130,26 @@ export function mapEvaluateData(dto: EvaluateDataDto): EvaluateData {
 
 export function formatSpecLabel(value: string): string {
   return value.replace(/[_-]+/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+/** Category-defined label (the catalog page's source), else the humanized key. */
+export function specLabel(key: string, labels?: SpecLabels): string {
+  return labels?.[key]?.label ?? formatSpecLabel(key);
+}
+
+/** A spec value with the category's unit, when the category defines one. */
+export function specDisplay(key: string, value: unknown, labels?: SpecLabels): string {
+  const unit = labels?.[key]?.unit;
+  const rendered = formatSpecValue(value);
+  return unit && rendered !== "—" ? `${rendered} ${unit}` : rendered;
+}
+
+/** Specs in the category's display order; keys the category does not define keep their order, last. */
+export function orderedSpecs(specifications: Record<string, unknown> | undefined, labels?: SpecLabels): [string, unknown][] {
+  const entries = Object.entries(specifications ?? {});
+  if (!labels) return entries;
+  const rank = (key: string) => labels[key]?.order ?? Number.MAX_SAFE_INTEGER;
+  return entries.map((entry, index) => ({entry, index})).sort((a, b) => rank(a.entry[0]) - rank(b.entry[0]) || a.index - b.index).map(({entry}) => entry);
 }
 
 export function formatSpecValue(value: unknown): string {

@@ -7,6 +7,8 @@ export type AssistantProduct = {
   image_url?: string;
   description?: string;
   list_price?: number;
+  in_stock?: boolean;
+  category_id?: string;
   specifications: Record<string, unknown>;
   status?: string;
 };

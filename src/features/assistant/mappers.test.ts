@@ -2,11 +2,32 @@ import {expect, it} from "vitest";
 
 import {AssistantTaskKind, FlexibleTurnStatus, RequirementOperation, RequirementValueKind} from "@/lib/domain/assistant-enums";
 import {formatProposalChange} from "./components/proposal-card";
-import {mapProductCard, mapStatefulTurn} from "./mappers";
+import {mapProductCard, mapStatefulTurn, orderedSpecs, specDisplay, specLabel} from "./mappers";
 
 it("keeps an unavailable AI catalog price unknown instead of showing zero", () => {
   expect(mapProductCard({name: "GPU", list_price: null}).list_price).toBeUndefined();
   expect(mapProductCard({name: "GPU", list_price: 0}).list_price).toBe(0);
+});
+
+it("carries typed stock and category from the published card, unknown stays unknown", () => {
+  const category = "00000000-0000-4000-8000-0000000000aa";
+  expect(mapProductCard({name: "GPU", in_stock: false, category_id: category})).toMatchObject({in_stock: false, category_id: category});
+  expect(mapProductCard({name: "GPU", in_stock: null})).toMatchObject({in_stock: undefined, category_id: undefined});
+});
+
+it("labels, orders and unit-suffixes specs from the category, falling back to the humanized key", () => {
+  const labels = {
+    vram_gb: {label: "Dung lượng VRAM", unit: "GB", order: 0},
+    gpu_chip: {label: "Chip đồ họa", order: 1},
+  };
+  const specs = {tdp_watts: 180, gpu_chip: "RTX 5060 Ti", vram_gb: 16};
+  expect(orderedSpecs(specs, labels).map(([key]) => key)).toEqual(["vram_gb", "gpu_chip", "tdp_watts"]);
+  expect(orderedSpecs(specs).map(([key]) => key)).toEqual(["tdp_watts", "gpu_chip", "vram_gb"]);
+  expect(specLabel("vram_gb", labels)).toBe("Dung lượng VRAM");
+  expect(specLabel("gear_connection", labels)).toBe("Gear Connection");
+  expect(specDisplay("vram_gb", 16, labels)).toBe("16 GB");
+  expect(specDisplay("gpu_chip", "RTX 5060 Ti", labels)).toBe("RTX 5060 Ti");
+  expect(specDisplay("vram_gb", null, labels)).toBe("—");
 });
 
 it("maps flexible task_outcomes kinds for context-aware UI rendering", () => {

@@ -746,7 +746,9 @@
         "description": "Hiểu ưu điểm và đánh đổi.",
         "placeholder": "Tôi nên biết gì trước khi mua?"
       }
-    }
+    },
+    "price": "Giá",
+    "availability": "Tình trạng"
   },
   "admin": {
     "label": "Quản trị cửa hàng",

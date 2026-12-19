@@ -401,7 +401,7 @@ export type components = {
          */
         AccessoryType: "MONITOR" | "MOUSE" | "KEYBOARD" | "HEADSET";
         /** @enum {string} */
-        AnswerReason: "NO_RESULTS" | "SOURCE_UNAVAILABLE" | "DEPENDENCY_UNAVAILABLE" | "SCOPED_EXHAUSTION" | "INCOMPLETE_SEARCH" | "FACT_UNKNOWN" | "FACT_CONFLICT";
+        AnswerReason: "NO_RESULTS" | "PRODUCT_FOUND_BUT_SPEC_MISSING" | "SOURCE_UNAVAILABLE" | "DEPENDENCY_UNAVAILABLE" | "SCOPED_EXHAUSTION" | "INCOMPLETE_SEARCH" | "FACT_UNKNOWN" | "FACT_CONFLICT";
         /** ApiResponse[ConsultData] */
         ApiResponse_ConsultData_: {
             data?: components["schemas"]["ConsultData"] | null;
@@ -1052,12 +1052,16 @@ export type components = {
         };
         /** ProductCard */
         ProductCard: {
+            /** Category Id */
+            category_id?: string | null;
             /** Description */
             description?: string | null;
             /** Id */
             id?: string | null;
             /** Image Url */
             image_url?: string | null;
+            /** In Stock */
+            in_stock?: boolean | null;
             /** List Price */
             list_price?: number | null;
             /** Name */

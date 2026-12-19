@@ -1501,6 +1501,7 @@
         "type": "string",
         "enum": [
           "NO_RESULTS",
+          "PRODUCT_FOUND_BUT_SPEC_MISSING",
           "SOURCE_UNAVAILABLE",
           "DEPENDENCY_UNAVAILABLE",
           "SCOPED_EXHAUSTION",
@@ -3276,6 +3277,29 @@
               }
             ],
             "title": "Status"
+          },
+          "in_stock": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Stock"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
           },
           "specifications": {
             "additionalProperties": true,

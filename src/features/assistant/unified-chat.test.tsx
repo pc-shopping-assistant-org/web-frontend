@@ -45,6 +45,7 @@ vi.mock("@/features/catalog/queries", () => ({
     productQueryFilters.push(filters);
     return {data: {items: [pickerProduct]}, isPending: false};
   },
+  useCategorySpecLabels: () => ({data: undefined}),
   useProductsByIds: (ids: string[]) => ({
     data: ids.includes("p1") ? [pickerProduct] : [],
     isPending: false,
