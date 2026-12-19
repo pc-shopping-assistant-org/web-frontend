@@ -1,0 +1,272 @@
+{
+ "recommend": {
+  "user": "Gợi ý tai nghe gaming dưới 2 triệu",
+  "answer": "Dưới mức giá 2 triệu đồng, cửa hàng hiện có hai mẫu tai nghe gaming phù hợp với nhu cầu và ngân sách của bạn:\n\n1. **Tai nghe RKX 7.1 Gaming có hộp**\n- Giá bán: 290.000 VND\n- Đây là lựa chọn phân khúc phổ thông, phù hợp cho người dùng cần một chiếc tai nghe chơi game cơ bản có kèm hộp đựng tiện lợi.\n\n2. **Tai nghe Gaming không dây Corsair HS55 Wireless White**\n- Giá bán: 1.899.000 VND\n- Đây là mẫu tai nghe không dây cao cấp hơn từ thương hiệu Corsair, nổi bật với thiết kế màu trắng hiện đại, đệm tai mút hoạt tính giả da êm ái, hỗ trợ âm thanh vòm Dolby Audio 7.1 Surround, tích hợp micro khử ồn 1 chiều và khả năng tương thích rộng rãi với PC, laptop, điện thoại cũng như máy chơi game PlayStation 4/5. \n\nBạn có thể cân nhắc giữa lựa chọn tiết kiệm (RKX 7.1) hoặc trải nghiệm không dây thoải mái, chất lượng cao hơn (Corsair HS55 Wireless) tùy theo nhu cầu sử dụng thực tế của mình.",
+  "products": [
+   {
+    "id": "01a17de8-a6b6-7cc3-8ed5-b19ffa8c3a6d",
+    "name": "Tai nghe RKX 7.1 Gaming có hộp",
+    "seo_name": "e2e-01a17de8",
+    "list_price": 290000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {},
+    "description": null,
+    "product_id": "01a17de8-a6b6-7cc3-8ed5-b19ffa8c3a6d",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   },
+   {
+    "id": "01a17de8-a6b4-71d7-8e9d-cd0d6446065c",
+    "name": "Tai nghe Gaming không dây Corsair HS55 Wireless White",
+    "seo_name": "e2e-01a17de8",
+    "list_price": 1899000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "color": "Trắng",
+     "gear_lighting": "Không",
+     "gear_software": "iCUE",
+     "gear_impedance": "2.2k Ohms",
+     "gear_connection": "Liền",
+     "gear_dimensions": "184mm x 87mm x 197mm",
+     "gear_microphone": "Khử ồn 1 chiều",
+     "additional_specs": [
+      "Thương hiệu: Corsair",
+      "Tên sản phẩm: Tai nghe không dây Corsair HS55 White",
+      "Mã sản phẩm (Model): HS55 Wireless",
+      "Loại tai nghe: Wireless",
+      "Chất liệu: Đêm tai mút hoạt tính giả da",
+      "Chất lượng âm thanh: Dolby Audio 7.1 Surround",
+      "Âm thanh vòm: Yes",
+      "Độ nhạy: -41dB (+/- 2dB)",
+      "Khử tiếng ồn: Có",
+      "Khác: Sách HDSD"
+     ],
+     "gear_driver_size": "50mm",
+     "gear_sensitivity": "114dB (+/-2dB)",
+     "gear_compatibility": "Desktop PC, Laptop PC, Mobile, PlayStation 4/5",
+     "gear_frequency_response": "100Hz to 10kHz"
+    },
+    "description": null,
+    "product_id": "01a17de8-a6b4-71d7-8e9d-cd0d6446065c",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   }
+  ],
+  "presentation": {
+   "narrative": "Dưới mức giá 2 triệu đồng, cửa hàng hiện có hai mẫu tai nghe gaming phù hợp với nhu cầu và ngân sách của bạn:\n\n1. **Tai nghe RKX 7.1 Gaming có hộp**\n- Giá bán: 290.000 VND\n- Đây là lựa chọn phân khúc phổ thông, phù hợp cho người dùng cần một chiếc tai nghe chơi game cơ bản có kèm hộp đựng tiện lợi.\n\n2. **Tai nghe Gaming không dây Corsair HS55 Wireless White**\n- Giá bán: 1.899.000 VND\n- Đây là mẫu tai nghe không dây cao cấp hơn từ thương hiệu Corsair, nổi bật với thiết kế màu trắng hiện đại, đệm tai mút hoạt tính giả da êm ái, hỗ trợ âm thanh vòm Dolby Audio 7.1 Surround, tích hợp micro khử ồn 1 chiều và khả năng tương thích rộng rãi với PC, laptop, điện thoại cũng như máy chơi game PlayStation 4/5. \n\nBạn có thể cân nhắc giữa lựa chọn tiết kiệm (RKX 7.1) hoặc trải nghiệm không dây thoải mái, chất lượng cao hơn (Corsair HS55 Wireless) tùy theo nhu cầu sử dụng thực tế của mình.",
+   "details": []
+  }
+ },
+ "compare": {
+  "user": "So sánh giúp mình RTX 5060 Ti 16G MSI Gaming với RTX 5070 Ti 16G MSI Vanguard SOC",
+  "answer": "Dưới đây là so sánh chi tiết giữa hai dòng card màn hình MSI thuộc phân khúc và kiến trúc khác nhau trong hệ thống cửa hàng:\n\n- Card màn hình MSI GeForce RTX 5060 Ti 16G GAMING\n  - Giá bán: 17.590.000 VND\n  - Chip đồ họa: RTX 5060 Ti (VRAM 16GB GDDR7, giao tiếp bộ nhớ 128-bit)\n  - Công suất tiêu thụ (TDP): 180W (khuyến nghị nguồn 600W)\n  - Kích thước: Dài 247 mm, dày 51 mm\n\n- Card màn hình MSI GeForce RTX 5070 Ti 16G VANGUARD SOC\n  - Giá bán: 38.290.000 VND\n  - Chip đồ họa: RTX 5070 Ti (VRAM 16GB GDDR7, giao tiếp bộ nhớ rộng 256-bit)\n  - Công suất tiêu thụ (TDP): 300W (khuyến nghị nguồn 750W)\n  - Kích thước: Dài 357 mm, dày 66 mm (thiết kế tản nhiệt Vanguard cao cấp hơn, kích thước lớn hơn đáng kể)\n\n**Nhận xét và lựa chọn:**\n- **Hiệu năng và phân khúc:** RTX 5070 Ti là dòng card mạnh mẽ hơn hẳn, định hướng cho các tác vụ đồ họa và gaming phân khúc cao cấp ở độ phân giải lớn, sở hữu băng thông bộ nhớ 256-bit lớn gấp đôi so với 128-bit của dòng 5060 Ti.\n- **Nguồn điện và kích thước:** Phiên bản VANGUARD SOC của RTX 5070 Ti có kích thước rất lớn (dài 357 mm) và yêu cầu nguồn từ 750W trở lên cùng đầu cấp nguồn 1x16-pin, trong khi RTX 5060 Ti GAMING nhỏ gọn hơn (dài 247 mm) và chỉ cần nguồn 600W.\n- **Lưu ý về nguồn thông tin:** Web research hiện không trả về kết quả bài đánh giá độc lập nào, do đó so sánh này dựa hoàn toàn trên thông số kỹ thuật và giá niêm yết chính thức từ danh mục sản phẩm của cửa hàng.\n\n- **Card màn hình MSI GeForce RTX 5070 Ti 16G VANGUARD SOC** — 38,290,000 VND · Còn hàng\n- **Card màn hình MSI GeForce RTX 5060 Ti 16G GAMING** — 17,590,000 VND · Còn hàng",
+  "products": [
+   {
+    "id": "01a119fe-8df4-757a-b601-89a32e6fd6be",
+    "name": "Card màn hình MSI GeForce RTX 5060 Ti 16G GAMING",
+    "seo_name": "e2e-01a119fe",
+    "list_price": 17590000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "vram_gb": 16,
+     "gpu_chip": "RTX 5060 TI",
+     "tdp_watts": 180,
+     "memory_type": "GDDR7",
+     "gpu_length_mm": 247,
+     "card_height_mm": 135,
+     "memory_bus_bit": 128,
+     "boost_clock_mhz": 2572,
+     "power_connectors": [
+      "1x16-pin"
+     ],
+     "card_thickness_mm": 51,
+     "recommended_psu_w": 600
+    },
+    "description": null,
+    "product_id": "01a119fe-8df4-757a-b601-89a32e6fd6be",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   },
+   {
+    "id": "01a119fe-8df2-78c2-aa43-3d9762afc926",
+    "name": "Card màn hình MSI GeForce RTX 5070 Ti 16G VANGUARD SOC",
+    "seo_name": "e2e-01a119fe",
+    "list_price": 38290000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "vram_gb": 16,
+     "gpu_chip": "RTX 5070 TI",
+     "tdp_watts": 300,
+     "memory_type": "GDDR7",
+     "gpu_length_mm": 357,
+     "card_height_mm": 151,
+     "memory_bus_bit": 256,
+     "boost_clock_mhz": 2588,
+     "power_connectors": [
+      "1x16-pin"
+     ],
+     "card_thickness_mm": 66,
+     "recommended_psu_w": 750
+    },
+    "description": null,
+    "product_id": "01a119fe-8df2-78c2-aa43-3d9762afc926",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   }
+  ],
+  "compare": true,
+  "presentation": {
+   "narrative": "Dưới đây là so sánh chi tiết giữa hai dòng card màn hình MSI thuộc phân khúc và kiến trúc khác nhau trong hệ thống cửa hàng:\n\n- Card màn hình MSI GeForce RTX 5060 Ti 16G GAMING\n  - Giá bán: 17.590.000 VND\n  - Chip đồ họa: RTX 5060 Ti (VRAM 16GB GDDR7, giao tiếp bộ nhớ 128-bit)\n  - Công suất tiêu thụ (TDP): 180W (khuyến nghị nguồn 600W)\n  - Kích thước: Dài 247 mm, dày 51 mm\n\n- Card màn hình MSI GeForce RTX 5070 Ti 16G VANGUARD SOC\n  - Giá bán: 38.290.000 VND\n  - Chip đồ họa: RTX 5070 Ti (VRAM 16GB GDDR7, giao tiếp bộ nhớ rộng 256-bit)\n  - Công suất tiêu thụ (TDP): 300W (khuyến nghị nguồn 750W)\n  - Kích thước: Dài 357 mm, dày 66 mm (thiết kế tản nhiệt Vanguard cao cấp hơn, kích thước lớn hơn đáng kể)\n\n**Nhận xét và lựa chọn:**\n- **Hiệu năng và phân khúc:** RTX 5070 Ti là dòng card mạnh mẽ hơn hẳn, định hướng cho các tác vụ đồ họa và gaming phân khúc cao cấp ở độ phân giải lớn, sở hữu băng thông bộ nhớ 256-bit lớn gấp đôi so với 128-bit của dòng 5060 Ti.\n- **Nguồn điện và kích thước:** Phiên bản VANGUARD SOC của RTX 5070 Ti có kích thước rất lớn (dài 357 mm) và yêu cầu nguồn từ 750W trở lên cùng đầu cấp nguồn 1x16-pin, trong khi RTX 5060 Ti GAMING nhỏ gọn hơn (dài 247 mm) và chỉ cần nguồn 600W.\n- **Lưu ý về nguồn thông tin:** Web research hiện không trả về kết quả bài đánh giá độc lập nào, do đó so sánh này dựa hoàn toàn trên thông số kỹ thuật và giá niêm yết chính thức từ danh mục sản phẩm của cửa hàng.",
+   "details": []
+  }
+ },
+ "spec_lookup": {
+  "user": "CPU Ryzen 7 7700 có dùng chung được với mainboard Gigabyte B650M Gaming X AX không?",
+  "answer": "CPU AMD Ryzen 7 7700 hoàn toàn dùng chung được với mainboard GIGABYTE B650M GAMING X AX DDR5. Cả hai linh kiện đều sử dụng chung socket AM5 đời mới của AMD. Mainboard hỗ trợ chipset B650 cùng chuẩn RAM DDR5, đảm bảo tương thích hoàn toàn về mặt phần cứng và khả năng cấp điện cho CPU hoạt động ổn định.\n\nDưới đây là thông tin chi tiết và giá bán của các sản phẩm có sẵn trong cửa hàng:\n\n- CPU AMD Ryzen 7 7700 - TRAY NEW (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5) ( TRAY)\n5.990.000 VND\n\n- CPU AMD Ryzen 7 7700 (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5)\n8.990.000 VND\n\n- MAINBOARD GIGABYTE B650M GAMING X AX DDR5\n4.899.000 VND\n\n- **CPU AMD Ryzen 7 7700 - TRAY NEW (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5) ( TRAY)** — 5,990,000 VND · Còn hàng\n  - socket: AM5\n\n- **CPU AMD Ryzen 7 7700 (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5)** — 8,990,000 VND · Còn hàng\n  - socket: AM5\n\n- **MAINBOARD GIGABYTE B650M GAMING X AX DDR5** — 4,899,000 VND · Còn hàng\n  - socket: AM5\n  - chipset: B650\n  - ram type: DDR5",
+  "products": [
+   {
+    "id": "01a119fe-8e00-717a-84c0-c54d3076e0f1",
+    "name": "CPU AMD Ryzen 7 7700 - TRAY NEW (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5) ( TRAY)",
+    "seo_name": "e2e-01a119fe",
+    "list_price": 5990000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "cores": 8,
+     "series": "Ryzen 7",
+     "socket": "AM5",
+     "threads": 16,
+     "cache_mb": 32,
+     "tdp_watts": 65,
+     "cpu_vendor": "AMD",
+     "memory_types": [
+      "DDR5"
+     ],
+     "base_clock_ghz": 3.8,
+     "boost_clock_ghz": 5.3,
+     "has_integrated_graphics": true
+    },
+    "description": null,
+    "product_id": "01a119fe-8e00-717a-84c0-c54d3076e0f1",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   },
+   {
+    "id": "01a119fe-8e01-7660-b6ed-1f8dca3964f9",
+    "name": "CPU AMD Ryzen 7 7700 (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5)",
+    "seo_name": "e2e-01a119fe",
+    "list_price": 8990000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "cores": 8,
+     "series": "Ryzen 7",
+     "socket": "AM5",
+     "threads": 16,
+     "cache_mb": 32,
+     "tdp_watts": 65,
+     "cpu_vendor": "AMD",
+     "memory_types": [
+      "DDR5"
+     ],
+     "base_clock_ghz": 3.8,
+     "boost_clock_ghz": 5.3,
+     "has_integrated_graphics": true
+    },
+    "description": null,
+    "product_id": "01a119fe-8e01-7660-b6ed-1f8dca3964f9",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   },
+   {
+    "id": "01a119fe-8e16-7095-a9f1-491d21e6f46e",
+    "name": "MAINBOARD GIGABYTE B650M GAMING X AX DDR5",
+    "seo_name": "e2e-01a119fe",
+    "list_price": 4899000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "wifi": true,
+     "socket": "AM5",
+     "chipset": "B650",
+     "ram_type": "DDR5",
+     "ram_slots": 4,
+     "form_factor": "mATX"
+    },
+    "description": null,
+    "product_id": "01a119fe-8e16-7095-a9f1-491d21e6f46e",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   }
+  ],
+  "presentation": {
+   "narrative": "CPU AMD Ryzen 7 7700 hoàn toàn dùng chung được với mainboard GIGABYTE B650M GAMING X AX DDR5. Cả hai linh kiện đều sử dụng chung socket AM5 đời mới của AMD. Mainboard hỗ trợ chipset B650 cùng chuẩn RAM DDR5, đảm bảo tương thích hoàn toàn về mặt phần cứng và khả năng cấp điện cho CPU hoạt động ổn định.\n\nDưới đây là thông tin chi tiết và giá bán của các sản phẩm có sẵn trong cửa hàng:\n\n- CPU AMD Ryzen 7 7700 - TRAY NEW (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5) ( TRAY)\n5.990.000 VND\n\n- CPU AMD Ryzen 7 7700 (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5)\n8.990.000 VND\n\n- MAINBOARD GIGABYTE B650M GAMING X AX DDR5\n4.899.000 VND",
+   "details": [
+    "- **CPU AMD Ryzen 7 7700 - TRAY NEW (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5) ( TRAY)**\n  - socket: AM5",
+    "- **CPU AMD Ryzen 7 7700 (3.8 GHz Upto 5.3GHz / 40MB / 8 Cores, 16 Threads / 65W / Socket AM5)**\n  - socket: AM5",
+    "- **MAINBOARD GIGABYTE B650M GAMING X AX DDR5**\n  - socket: AM5\n  - chipset: B650\n  - ram type: DDR5"
+   ]
+  }
+ },
+ "legacy": {
+  "user": "Gợi ý cho mình tai nghe gaming dưới 2 triệu",
+  "answer": "Dưới 2 triệu VNĐ, hệ thống hiện có hai mẫu tai nghe gaming phù hợp với các phân khúc và nhu cầu khác nhau:\n\n- **Tai nghe RKX 7.1 Gaming có hộp**: 290.000 VND\n  Mẫu tai nghe phổ thông với âm thanh vòm 7.1, phù hợp cho người dùng có ngân sách tiết kiệm nhưng vẫn muốn trải nghiệm chơi game cơ bản.\n\n- **Tai nghe Gaming không dây Corsair HS55 Wireless White**: 1.899.000 VND\n  Mẫu tai nghe không dây cao cấp hơn từ thương hiệu Corsair, trang bị đệm tai mút hoạt tính giả da êm ái, âm thanh vòm Dolby Audio 7.1 Surround, microphone khử ồn 1 chiều cùng khả năng tương thích đa dạng với PC, laptop, điện thoại và máy chơi game PlayStation 4/5.\n\nBạn có thể cân nhắc lựa chọn sản phẩm phù hợp với nhu cầu và ngân sách của mình.",
+  "products": [
+   {
+    "id": "01a17de8-a6b6-7cc3-8ed5-b19ffa8c3a6d",
+    "name": "Tai nghe RKX 7.1 Gaming có hộp",
+    "seo_name": "e2e-01a17de8",
+    "list_price": 290000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {},
+    "description": null,
+    "product_id": "01a17de8-a6b6-7cc3-8ed5-b19ffa8c3a6d",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   },
+   {
+    "id": "01a17de8-a6b4-71d7-8e9d-cd0d6446065c",
+    "name": "Tai nghe Gaming không dây Corsair HS55 Wireless White",
+    "seo_name": "e2e-01a17de8",
+    "list_price": 1899000,
+    "image_url": null,
+    "status": "ACTIVE",
+    "specifications": {
+     "color": "Trắng",
+     "gear_lighting": "Không",
+     "gear_software": "iCUE",
+     "gear_impedance": "2.2k Ohms",
+     "gear_connection": "Liền",
+     "gear_dimensions": "184mm x 87mm x 197mm",
+     "gear_microphone": "Khử ồn 1 chiều",
+     "additional_specs": [
+      "Thương hiệu: Corsair",
+      "Tên sản phẩm: Tai nghe không dây Corsair HS55 White",
+      "Mã sản phẩm (Model): HS55 Wireless",
+      "Loại tai nghe: Wireless",
+      "Chất liệu: Đêm tai mút hoạt tính giả da",
+      "Chất lượng âm thanh: Dolby Audio 7.1 Surround",
+      "Âm thanh vòm: Yes",
+      "Độ nhạy: -41dB (+/- 2dB)",
+      "Khử tiếng ồn: Có",
+      "Khác: Sách HDSD"
+     ],
+     "gear_driver_size": "50mm",
+     "gear_sensitivity": "114dB (+/-2dB)",
+     "gear_compatibility": "Desktop PC, Laptop PC, Mobile, PlayStation 4/5",
+     "gear_frequency_response": "100Hz to 10kHz"
+    },
+    "description": null,
+    "product_id": "01a17de8-a6b4-71d7-8e9d-cd0d6446065c",
+    "in_stock": true,
+    "category_id": "00000000-0000-4000-8000-0000000000aa"
+   }
+  ],
+  "presentation": null
+ }
+}
