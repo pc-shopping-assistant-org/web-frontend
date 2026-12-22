@@ -223,7 +223,7 @@ export function BuilderPage({initialSelection = {}, invalidLink = false}: {initi
         </header>
 
         {/* Presets Toolbar */}
-        <Card className="mb-5 rounded-2xl p-4 shadow-2xs" aria-label={t.start}>
+        <Card className="mb-5 hidden rounded-2xl p-4 shadow-2xs" aria-label={t.start}>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t.start}:</span>
