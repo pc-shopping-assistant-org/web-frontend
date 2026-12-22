@@ -22,6 +22,8 @@ export type OrderPaymentDto = {
   paidAt?: string | null;
   createdAt?: string | null;
   refundedAt?: string | null;
+  /** Until when a VNPAY payment can still be paid. */
+  expiresAt?: string | null;
 };
 
 /** An order line exactly as it was when the order was placed. */

@@ -20,7 +20,7 @@ import {OrderStatus, PaymentMethodCode, PaymentStatus} from "@/lib/domain/commer
 import {useProfile} from "@/features/auth/queries";
 import {useReviewedOrderItems} from "@/features/catalog/queries";
 import {OrderLineReview} from "./order-line-review";
-import {VnpayPayButton} from "./vnpay-pay";
+import {VnpayPayment} from "./vnpay-pay";
 import {useCancelOrder, useOrder, usePaymentMethods, useShippingMethods} from "./queries";
 
 export function OrderDetailPage({orderId}: {orderId: string}) {
@@ -227,10 +227,7 @@ export function OrderDetailPage({orderId}: {orderId: string}) {
                 <p className="text-sm text-muted-foreground">{t("noPayments")}</p>
               )}
               {payablePayment ? (
-                <div className="space-y-3 rounded-xl border border-primary/20 bg-primary/[0.035] p-4">
-                  <p className="text-sm">{t("vnpayHint")}</p>
-                  <VnpayPayButton paymentId={payablePayment.id} />
-                </div>
+                <VnpayPayment key={payablePayment.id} paymentId={payablePayment.id} expiresAt={payablePayment.expiresAt} />
               ) : order.status === OrderStatus.PendingPayment ? (
                 <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("awaitingPayment")}</p>
               ) : null}

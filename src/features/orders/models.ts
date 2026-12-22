@@ -140,6 +140,7 @@ export type OrderPayment = {
   paidAt?: string;
   createdAt?: string;
   refundedAt?: string;
+  expiresAt?: string;
 };
 
 export type OrderDetail = {
