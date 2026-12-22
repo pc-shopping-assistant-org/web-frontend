@@ -50,6 +50,14 @@
     "viewAll": "View all"
   },
   "home": {
+    "discounts": {
+      "title": "Available discount codes",
+      "off": "{amount} off",
+      "minOrder": "Orders from {amount}",
+      "until": "Ends {date}",
+      "copy": "Copy",
+      "copied": "Copied"
+    },
     "eyebrow": "Shop with confidence",
     "title": "Find the right setup for the way you work.",
     "description": "Explore a PC catalog with transparent pricing, stock and specifications — backed by an assistant grounded in the real catalog.",
@@ -497,6 +505,8 @@
     "cancellationReason": "Reason for cancelling",
     "payWithVnpay": "Pay with VNPAY",
     "vnpayHint": "The order is waiting for payment. Pay with VNPAY so the shop can confirm it.",
+    "vnpayExpired": "The time to pay is over. The order will be cancelled in a few minutes.",
+    "vnpayPayBefore": "Please pay before {time}.",
     "viewYourReview": "See your review",
     "alreadyReviewed": "This item has been reviewed."
   },
@@ -746,7 +756,9 @@
         "description": "Understand strengths and trade-offs.",
         "placeholder": "What should I know before buying?"
       }
-    }
+    },
+    "price": "Price",
+    "availability": "Availability"
   },
   "admin": {
     "label": "Store administration",
@@ -1531,6 +1543,8 @@
     "failedDescription": "VNPAY reported the transaction as failed, so the order was cancelled. You can place a new order.",
     "cancelledTitle": "You did not finish the payment",
     "cancelledDescription": "The order is still waiting for payment. You can pay again from the order page.",
+    "lateTitle": "The order was cancelled",
+    "lateDescription": "We received your payment, but the order had already been cancelled. The shop will refund you.",
     "errorTitle": "The payment result could not be confirmed",
     "amount": "Amount",
     "viewOrder": "View order",

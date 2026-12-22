@@ -219,6 +219,7 @@ export function mapOrderDetail(dto: OrderDetailDto): OrderDetail {
       paidAt: payment.paidAt ?? undefined,
       createdAt: payment.createdAt ?? undefined,
       refundedAt: payment.refundedAt ?? undefined,
+      expiresAt: payment.expiresAt ?? undefined,
     })),
     createdAt: dto.createdAt ?? undefined,
     deliveredAt: dto.deliveredAt ?? undefined,

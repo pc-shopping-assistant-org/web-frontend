@@ -17,10 +17,11 @@ import {Link} from "@/i18n/navigation";
 import {getProductById, getProductBySlug} from "@/features/catalog/api";
 import {CatalogCategoryIcon} from "@/features/catalog/components/catalog-category-icon";
 import {useAddToCart} from "@/features/cart/queries";
+import {useCategorySpecLabels} from "@/features/catalog/queries";
 import {formatMoney} from "@/lib/format";
 import {ResourceStatus} from "@/lib/domain/catalog-enums";
 import type {AssistantProduct} from "../models";
-import {formatSpecLabel, formatSpecValue} from "../mappers";
+import {orderedSpecs, specDisplay, specLabel} from "../mappers";
 import {ProductQuickViewDialog} from "./product-quick-view-dialog";
 
 export function AssistantProductCard({
@@ -45,7 +46,8 @@ export function AssistantProductCard({
 
   const id = product.id || product.product_id;
   const slug = product.seo_name;
-  const specs = Object.entries(product.specifications ?? {}).slice(0, compact ? 2 : 3);
+  const specLabels = useCategorySpecLabels(product.category_id).data;
+  const specs = orderedSpecs(product.specifications, specLabels).slice(0, compact ? 2 : 3);
 
   async function handleQuickAdd() {
     if ((!slug && !id) || addToCart.isPending || quickAddLoading) return;
@@ -105,8 +107,15 @@ export function AssistantProductCard({
                   {product.description}
                 </p>
               ) : null}
-              <div className="mt-1.5 text-sm font-bold tracking-tight text-primary">
-                {product.list_price != null ? formatMoney(product.list_price, locale) : "—"}
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <span className="text-sm font-bold tracking-tight text-primary">
+                  {product.list_price != null ? formatMoney(product.list_price, locale) : "—"}
+                </span>
+                {product.in_stock != null ? (
+                  <span className={`text-xs font-medium ${product.in_stock ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}>
+                    {product.in_stock ? catalogT("inStock") : catalogT("outOfStock")}
+                  </span>
+                ) : null}
               </div>
             </div>
           </div>
@@ -117,9 +126,9 @@ export function AssistantProductCard({
               <dl className="space-y-1 rounded-xl bg-muted/35 px-2.5 py-2 text-xs text-muted-foreground">
                 {specs.map(([key, value]) => (
                   <div key={key} className="flex justify-between gap-2">
-                    <dt className="truncate">{formatSpecLabel(key)}</dt>
+                    <dt className="truncate">{specLabel(key, specLabels)}</dt>
                     <dd className="max-w-[60%] truncate text-right font-medium text-foreground">
-                      {formatSpecValue(value)}
+                      {specDisplay(key, value, specLabels)}
                     </dd>
                   </div>
                 ))}

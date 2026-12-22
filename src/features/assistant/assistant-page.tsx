@@ -19,7 +19,7 @@ import {Skeleton} from "@/components/ui/skeleton";
 import {Textarea} from "@/components/ui/textarea";
 import {Link} from "@/i18n/navigation";
 import {formatMoney} from "@/lib/format";
-import {useProducts, useProductsByIds} from "@/features/catalog/queries";
+import {useCategorySpecLabels, useProducts, useProductsByIds} from "@/features/catalog/queries";
 import {CatalogCategoryIcon} from "@/features/catalog/components/catalog-category-icon";
 import {useProfile} from "@/features/auth/queries";
 import {LoginForm} from "@/features/auth/login-form";
@@ -48,7 +48,7 @@ import type {AssistantProduct, ChatTurn} from "./models";
 import {PcBuildSummary} from "./components/pc-build-summary";
 import {ProposalCard} from "./components/proposal-card";
 import {ProductQuickViewDialog} from "./components/product-quick-view-dialog";
-import {formatSpecLabel, formatSpecValue} from "./mappers";
+import {answerMarkdown, orderedSpecs, specDisplay, specLabel} from "./mappers";
 import {MessageAttachments} from "./components/message-attachments";
 import styles from "./assistant-page.module.css";
 
@@ -865,11 +865,12 @@ function isComparisonResult(result: Result): boolean {
 
 function AssistantResult({
   result,
+  locale,
   hideAnswer = false,
   compact = false,
 }: {
   result: Result;
-  locale?: string;
+  locale: string;
   hideAnswer?: boolean;
   compact?: boolean;
 }) {
@@ -879,9 +880,15 @@ function AssistantResult({
   const products = "products" in result ? (result.products ?? []) : "product" in result && result.product ? [result.product] : [];
   const build = "stateful" in result ? result.stateful?.build : null;
   const isComparison = isComparisonResult(result) && products.length > 1;
+  const specLabels = useCategorySpecLabels(isComparison ? products[0]?.category_id : undefined).data;
   const comparisonKeys = isComparison
-    ? Array.from(new Set(products.flatMap((product) => Object.keys(product.specifications ?? {})))).slice(0, 12)
+    ? orderedSpecs(Object.fromEntries(products.flatMap((product) => Object.keys(product.specifications ?? {})).map((key) => [key, true])), specLabels)
+        .map(([key]) => key)
+        .slice(0, 12)
     : [];
+  const catalogT = useTranslations("catalog");
+  const hasStock = isComparison && products.some((product) => product.in_stock != null);
+  const hasPrice = isComparison && products.some((product) => product.list_price != null);
   const hasComparisonTable = isComparison && comparisonKeys.length > 0;
   if (hideAnswer && !build && !hasComparisonTable) return null;
   return (
@@ -917,12 +924,32 @@ function AssistantResult({
                 </TableRow>
               </TableHeader>
               <TableBody>
+                {hasPrice ? (
+                  <TableRow>
+                    <TableHead className="whitespace-nowrap bg-muted/20 px-4 py-3 font-medium text-muted-foreground">{t("price")}</TableHead>
+                    {products.map((product, index) => (
+                      <TableCell key={`price-${index}`} className="px-4 py-3 align-top font-semibold text-primary">
+                        {product.list_price != null ? formatMoney(product.list_price, locale) : "—"}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ) : null}
+                {hasStock ? (
+                  <TableRow>
+                    <TableHead className="whitespace-nowrap bg-muted/20 px-4 py-3 font-medium text-muted-foreground">{t("availability")}</TableHead>
+                    {products.map((product, index) => (
+                      <TableCell key={`stock-${index}`} className="px-4 py-3 align-top">
+                        {product.in_stock == null ? "—" : product.in_stock ? catalogT("inStock") : catalogT("outOfStock")}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ) : null}
                 {comparisonKeys.map((key) => (
                   <TableRow key={key}>
-                    <TableHead className="whitespace-nowrap bg-muted/20 px-4 py-3 font-medium text-muted-foreground">{formatSpecLabel(key)}</TableHead>
+                    <TableHead className="whitespace-nowrap bg-muted/20 px-4 py-3 font-medium text-muted-foreground">{specLabel(key, specLabels)}</TableHead>
                     {products.map((product, index) => (
                       <TableCell key={`${key}-${index}`} className="px-4 py-3 align-top whitespace-normal">
-                        {formatSpecValue(product.specifications?.[key])}
+                        {specDisplay(key, product.specifications?.[key], specLabels)}
                       </TableCell>
                     ))}
                   </TableRow>
@@ -998,7 +1025,7 @@ function ChatTranscript({
                       {t("assistantLabel")}
                     </div>
                     <AssistantMarkdown products={products}>
-                      {"answer" in turn.response ? turn.response.answer : t("noAnswer")}
+                      {"answer" in turn.response ? answerMarkdown(turn.response) : t("noAnswer")}
                     </AssistantMarkdown>
                   </BubbleContent>
                 </Bubble>

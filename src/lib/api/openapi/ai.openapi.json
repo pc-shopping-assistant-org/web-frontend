@@ -1497,10 +1497,37 @@
         ],
         "title": "AccessoryType"
       },
+      "AnswerPresentationV1": {
+        "properties": {
+          "narrative": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Narrative"
+          },
+          "details": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Details"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "narrative"
+        ],
+        "title": "AnswerPresentationV1",
+        "description": "The answer split by who owns each part, derived from validated data and never by cutting text.\n\n``narrative`` is the validated, evidence-cited explanation. ``details`` are the canonical\nblocks that structured fields (cards, build) do not already carry. ``TurnResult.answer``\nstays the complete canonical text; a client that renders ``narrative`` + ``details`` next to\nthe structured products shows every validated fact exactly once."
+      },
       "AnswerReason": {
         "type": "string",
         "enum": [
           "NO_RESULTS",
+          "PRODUCT_FOUND_BUT_SPEC_MISSING",
           "SOURCE_UNAVAILABLE",
           "DEPENDENCY_UNAVAILABLE",
           "SCOPED_EXHAUSTION",
@@ -2999,6 +3026,16 @@
             },
             "type": "array",
             "title": "Products"
+          },
+          "presentation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerPresentationV1"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "additionalProperties": false,
@@ -3276,6 +3313,29 @@
               }
             ],
             "title": "Status"
+          },
+          "in_stock": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Stock"
+          },
+          "category_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category Id"
           },
           "specifications": {
             "additionalProperties": true,
@@ -4915,6 +4975,16 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/PublicFlexibleStateV2"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "presentation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AnswerPresentationV1"
               },
               {
                 "type": "null"

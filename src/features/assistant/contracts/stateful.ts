@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {AgentActivityStage, ChatStreamEventType, FlexibleTurnStatus, RequirementOperation, RequirementValueKind, ThinkingMode} from "@/lib/domain/assistant-enums";
 import {MAX_SELECTED_PRODUCTS, MAX_TURN_MESSAGE_CHARS, STATEFUL_SCHEMA_VERSION} from "../constants";
-import {productCardStreamSchema} from "./stream";
+import {answerPresentationSchema, productCardStreamSchema} from "./stream";
 
 export const confirmationSchema = z.object({
   schema_version: z.literal(STATEFUL_SCHEMA_VERSION).default(STATEFUL_SCHEMA_VERSION),
@@ -145,6 +145,7 @@ export const turnResultSchema = conversationSchema.omit({conversation_id: true})
   run: runSchema,
   answer: z.string(),
   products: z.array(productCardStreamSchema).default([]),
+  presentation: answerPresentationSchema.nullable().optional(),
 });
 
 export const statusEventSchema = z.object({

@@ -400,8 +400,23 @@ export type components = {
          * @enum {string}
          */
         AccessoryType: "MONITOR" | "MOUSE" | "KEYBOARD" | "HEADSET";
+        /**
+         * AnswerPresentationV1
+         * @description The answer split by who owns each part, derived from validated data and never by cutting text.
+         *
+         *     ``narrative`` is the validated, evidence-cited explanation. ``details`` are the canonical
+         *     blocks that structured fields (cards, build) do not already carry. ``TurnResult.answer``
+         *     stays the complete canonical text; a client that renders ``narrative`` + ``details`` next to
+         *     the structured products shows every validated fact exactly once.
+         */
+        AnswerPresentationV1: {
+            /** Details */
+            details?: string[];
+            /** Narrative */
+            narrative: string;
+        };
         /** @enum {string} */
-        AnswerReason: "NO_RESULTS" | "SOURCE_UNAVAILABLE" | "DEPENDENCY_UNAVAILABLE" | "SCOPED_EXHAUSTION" | "INCOMPLETE_SEARCH" | "FACT_UNKNOWN" | "FACT_CONFLICT";
+        AnswerReason: "NO_RESULTS" | "PRODUCT_FOUND_BUT_SPEC_MISSING" | "SOURCE_UNAVAILABLE" | "DEPENDENCY_UNAVAILABLE" | "SCOPED_EXHAUSTION" | "INCOMPLETE_SEARCH" | "FACT_UNKNOWN" | "FACT_CONFLICT";
         /** ApiResponse[ConsultData] */
         ApiResponse_ConsultData_: {
             data?: components["schemas"]["ConsultData"] | null;
@@ -962,6 +977,7 @@ export type components = {
              * Format: uuid
              */
             message_id: string;
+            presentation?: components["schemas"]["AnswerPresentationV1"] | null;
             /** Products */
             products?: components["schemas"]["ProductCard"][];
             /**
@@ -1052,12 +1068,16 @@ export type components = {
         };
         /** ProductCard */
         ProductCard: {
+            /** Category Id */
+            category_id?: string | null;
             /** Description */
             description?: string | null;
             /** Id */
             id?: string | null;
             /** Image Url */
             image_url?: string | null;
+            /** In Stock */
+            in_stock?: boolean | null;
             /** List Price */
             list_price?: number | null;
             /** Name */
@@ -1602,6 +1622,7 @@ export type components = {
             answer: string;
             build?: components["schemas"]["PublicBuildV1"] | null;
             flexible?: components["schemas"]["PublicFlexibleStateV2"] | null;
+            presentation?: components["schemas"]["AnswerPresentationV1"] | null;
             /** Products */
             products?: components["schemas"]["ProductCard"][];
             /** Revision */

@@ -5,11 +5,11 @@ import {ACTIVE_CONVERSATION_STORAGE_KEY, CONVERSATION_HISTORY_PAGE_SIZE, CONVERS
 import {runSchema} from "./contracts/stateful";
 import {getChatResource, waitForRunResult} from "./stateful-api";
 import type {ChatTurn} from "./models";
-import {productCardStreamSchema} from "./contracts/stream";
+import {answerPresentationSchema, productCardStreamSchema} from "./contracts/stream";
 import {mapProductCard} from "./mappers";
 
 const messagePageSchema = z.object({
-  items: z.array(z.object({run_id: z.uuid(), role: z.enum(["user", "assistant"]), content: z.string(), selected_product_ids: z.array(z.uuid()).default([]), products: z.array(productCardStreamSchema).default([])})),
+  items: z.array(z.object({run_id: z.uuid(), role: z.enum(["user", "assistant"]), content: z.string(), selected_product_ids: z.array(z.uuid()).default([]), products: z.array(productCardStreamSchema).default([]), presentation: answerPresentationSchema.nullable().optional()})),
   next_cursor: z.uuid().nullable(),
 });
 
@@ -61,7 +61,7 @@ export async function loadConversationHistory(conversationId: string, signal?: A
         turn.prompt = message.content;
         turn.selectedProductIds = message.selected_product_ids;
       }
-      else turn.response = {conversation_id: id, intent: AiMode.Chat, answer: message.content, products: message.products.map(mapProductCard)};
+      else turn.response = {conversation_id: id, intent: AiMode.Chat, answer: message.content, products: message.products.map(mapProductCard), presentation: message.presentation ?? undefined};
       turns.set(message.run_id, turn);
     }
     cursor = page.next_cursor;
