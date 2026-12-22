@@ -50,6 +50,14 @@
     "viewAll": "Xem tất cả"
   },
   "home": {
+    "discounts": {
+      "title": "Mã giảm giá đang có",
+      "off": "Giảm {amount}",
+      "minOrder": "Đơn từ {amount}",
+      "until": "HSD {date}",
+      "copy": "Sao chép",
+      "copied": "Đã chép"
+    },
     "eyebrow": "Mua sắm thông minh hơn",
     "title": "Tìm đúng cấu hình cho cách bạn làm việc.",
     "description": "Khám phá danh mục PC minh bạch về giá, tồn kho và thông số — với trợ lý AI luôn bám theo sản phẩm thật.",
@@ -497,6 +505,8 @@
     "cancellationReason": "Lý do hủy",
     "payWithVnpay": "Thanh toán qua VNPAY",
     "vnpayHint": "Đơn đang chờ thanh toán. Thanh toán qua VNPAY để cửa hàng xác nhận đơn.",
+    "vnpayExpired": "Đã hết thời gian thanh toán. Đơn hàng sẽ tự hủy trong ít phút.",
+    "vnpayPayBefore": "Vui lòng thanh toán trước {time}.",
     "viewYourReview": "Xem đánh giá của bạn",
     "alreadyReviewed": "Dòng hàng này đã được đánh giá."
   },
@@ -1533,6 +1543,8 @@
     "failedDescription": "VNPAY báo giao dịch không thành công nên đơn hàng đã được hủy. Bạn có thể đặt lại đơn mới.",
     "cancelledTitle": "Bạn chưa hoàn tất thanh toán",
     "cancelledDescription": "Đơn hàng vẫn đang chờ thanh toán. Bạn có thể thanh toán lại từ trang đơn hàng.",
+    "lateTitle": "Đơn hàng đã bị hủy",
+    "lateDescription": "Chúng tôi đã nhận được tiền nhưng đơn hàng đã bị hủy trước đó. Cửa hàng sẽ hoàn tiền cho bạn.",
     "errorTitle": "Không xác nhận được kết quả thanh toán",
     "amount": "Số tiền",
     "viewOrder": "Xem đơn hàng",

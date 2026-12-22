@@ -1,8 +1,8 @@
 "use client";
 
 import {CreditCard} from "lucide-react";
-import {useTranslations} from "next-intl";
-import {useEffect, useRef} from "react";
+import {useLocale, useTranslations} from "next-intl";
+import {useEffect, useRef, useState} from "react";
 import {useQuery} from "@tanstack/react-query";
 
 import {Button} from "@/components/ui/button";
@@ -32,6 +32,38 @@ export function VnpayPayButton({paymentId, label}: {paymentId: string; label?: s
         {pay.isPending || pay.isSuccess ? common("loading") : (label ?? t("payWithVnpay"))}
       </Button>
       {pay.isError ? <ErrorMessage error={pay.error} /> : null}
+    </div>
+  );
+}
+
+/** The way to pay an order that waits for VNPAY, until the time to pay is over; the shop then cancels the order. */
+export function VnpayPayment({paymentId, expiresAt}: {paymentId: string; expiresAt?: string}) {
+  const t = useTranslations("orders");
+  const locale = useLocale();
+  const [expired, setExpired] = useState(false);
+
+  useEffect(() => {
+    if (!expiresAt) return;
+    const timer = setTimeout(() => setExpired(true), Math.max(0, Date.parse(expiresAt) - Date.now()));
+    return () => clearTimeout(timer);
+  }, [expiresAt]);
+
+  if (expired) {
+    return (
+      <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        {t("vnpayExpired")}
+      </p>
+    );
+  }
+  return (
+    <div className="space-y-3 rounded-xl border border-primary/20 bg-primary/[0.035] p-4">
+      <p className="text-sm">{t("vnpayHint")}</p>
+      {expiresAt ? (
+        <p className="text-sm font-medium">
+          {t("vnpayPayBefore", {time: new Date(expiresAt).toLocaleTimeString(locale === "vi" ? "vi-VN" : "en-US", {timeStyle: "short"})})}
+        </p>
+      ) : null}
+      <VnpayPayButton paymentId={paymentId} />
     </div>
   );
 }

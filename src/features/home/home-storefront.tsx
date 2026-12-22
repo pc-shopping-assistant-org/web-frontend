@@ -33,6 +33,7 @@ import {ResourceStatus} from "@/lib/domain/catalog-enums";
 import {useCategories, useProducts} from "@/features/catalog/queries";
 import {CatalogCategoryIcon} from "@/features/catalog/components/catalog-category-icon";
 import {FeaturedProductsSkeleton} from "@/components/ui/loading-skeletons";
+import {HomeDiscounts} from "./home-discounts";
 import {HomeSearch} from "./home-search";
 
 // The category shelves are below the hero and contain the largest client-side
@@ -77,6 +78,8 @@ export function HomeStorefront() {
           <CategoryMenu categories={categoryTree} counts={categoryCounts} pending={categories.isPending} error={categories.isError} />
           <FeaturedSpotlight product={featuredProducts[0]} pending={products.isPending} unavailable={products.isError} />
         </div>
+
+        <HomeDiscounts />
 
         <section className="mt-12 border-t border-border/60 pt-10" aria-labelledby="featured-products-title">
           <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">

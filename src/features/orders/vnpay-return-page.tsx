@@ -3,13 +3,16 @@
 import {CheckCircle2, CircleAlert, Clock3} from "lucide-react";
 import {useLocale, useTranslations} from "next-intl";
 import {useSearchParams} from "next/navigation";
+import {useQuery} from "@tanstack/react-query";
 
 import {Card, CardContent} from "@/components/ui/card";
 import {ErrorMessage} from "@/components/ui/error-message";
 import {Link} from "@/i18n/navigation";
+import {OrderStatus} from "@/lib/domain/commerce-enums";
 import {formatMoney} from "@/lib/format";
 
-import {useVnpayResult} from "./queries";
+import {getOrder} from "./api";
+import {orderKeys, useVnpayResult} from "./queries";
 
 /** The page VNPAY sends the customer back to: it asks the backend, which checks the signature, what became of the payment. */
 export function VnpayReturnPage() {
@@ -17,7 +20,15 @@ export function VnpayReturnPage() {
   const locale = useLocale();
   const query = useVnpayResult(useSearchParams().toString());
 
-  if (query.isPending) {
+  const paidOrderId = query.data?.result === "PAID" ? query.data.orderId : undefined;
+  // A payment can arrive after its order was cancelled; if the order cannot be read, the result alone is shown
+  const order = useQuery({
+    queryKey: orderKeys.detail(paidOrderId ?? ""),
+    queryFn: () => getOrder(paidOrderId!),
+    enabled: Boolean(paidOrderId),
+  });
+
+  if (query.isPending || order.isLoading) {
     return (
       <section className="page-wrap max-w-2xl py-16">
         <p className="text-center text-muted-foreground">{t("checking")}</p>
@@ -37,7 +48,8 @@ export function VnpayReturnPage() {
   }
 
   const {result, orderId, amount} = query.data;
-  const view = {
+  const paidTooLate = order.data?.status === OrderStatus.Cancelled;
+  const view = paidTooLate ? {icon: CircleAlert, tone: "text-amber-600", title: t("lateTitle"), description: t("lateDescription")} : {
     PAID: {icon: CheckCircle2, tone: "text-emerald-600", title: t("paidTitle"), description: t("paidDescription")},
     FAILED: {icon: CircleAlert, tone: "text-destructive", title: t("failedTitle"), description: t("failedDescription")},
     CANCELLED: {icon: Clock3, tone: "text-amber-600", title: t("cancelledTitle"), description: t("cancelledDescription")},
